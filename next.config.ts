@@ -19,9 +19,6 @@ const contentSecurityPolicy = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  experimental: {
-    optimizePackageImports: ['drizzle-orm'],
-  },
   async headers() {
     return [
       {
