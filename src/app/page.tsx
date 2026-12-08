@@ -4,7 +4,8 @@ export default function HomePage() {
       <div className="text-center">
         <h1 className="text-4xl font-bold mb-4">TITIS</h1>
         <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-          TITIS adalah Integrated Business Website — website company profile dengan satu solusi operasional berbasis web yang menghubungkan perusahaan dengan pelanggannya, dilengkapi dashboard privat bagi pemilik bisnis untuk mengelola aktivitas tersebut.
+          TITIS is an integrated business website that combines a premium company
+          profile with one client-specific operational feature.
         </p>
       </div>
     </main>
