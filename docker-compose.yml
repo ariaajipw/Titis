@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:18.7
+    container_name: titis-postgres-dev
+    environment:
+      POSTGRES_USER: titis_dev
+      POSTGRES_PASSWORD: titis_dev_password
+      POSTGRES_DB: titis_dev
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - titis-postgres-dev-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U titis_dev -d titis_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  titis-postgres-dev-data:
+    name: titis-postgres-dev-data
