@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Dokumen | Product Requirements Document (tingkat *Product Charter*) |
-| Status dokumen | **Approved sebagai baseline charter (Revisi 5)** — Revisi 8 menyelaraskan status OD-07, D4/D14, dan riwayat P0-01; menunggu pemeriksaan akhir Owner |
+| Status dokumen | **Approved (Revisi 5 sebagai baseline charter)** — Revisi 8 menyelaraskan status OD-07, D4/D14, dan riwayat P0-01; **Ready for Owner Review** untuk revisi penyelarasan |
 | Revisi | 8 — 2026-11-21 |
 | Owner | Aria — otoritas final atas keputusan produk, scope, desain, dan konflik |
 | Menggantikan | Konsep lama: company profile + CMS + booking + POS + laporan keuangan sekaligus |

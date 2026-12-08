@@ -86,6 +86,7 @@ Draft persiapan operasional untuk P0-05. **Status: draft — bukan izin fieldwor
 | `16-INTERVIEW-NOTES-TEMPLATE.md` | Field Ops — **new 28 Nov 2026** |
 | `17-OD-07-SCORING-RUBRIC.md` | Evaluation — **new 28 Nov 2026** |
 | `18-PILOT-READINESS-GATE.md` | Readiness Gate — **new 28 Nov 2026** |
+| `TITIS-SEG01-Competitor-Desk-Research-Benchmark-2026-11-28.md` | Benchmark — **new 28 Nov 2026** |
 
 ### Decisions (`docs/decisions/`)
 

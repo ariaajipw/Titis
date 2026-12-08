@@ -7,8 +7,8 @@
 | Atribut | Nilai |
 |---|---|
 | Dokumen | Ringkasan proyek dan pintu masuk dokumentasi |
-| Status dokumen | Mengikuti status di [`TASK.md`](TASK.md) §2; **bukan** sumber keputusan baru |
-| Revisi | 10 — 2026-11-22 |
+| Status dokumen | **Ready for Owner Review** — mengikuti [`TASK.md`](TASK.md) §2: `PRD.md` Revisi 5 `Approved` sebagai baseline charter; dokumen lain `Ready for Owner Review`; **bukan** sumber keputusan baru |
+| Revisi | 11 — 2026-12-08 |
 
 > **Status proyek: eksperimen teknis Phase 1.** Repository ini berisi dokumen produk, arsitektur, desain, dan rencana kerja, serta **implementasi eksperimen Phase 1 yang belum disetujui Owner** (lihat §9 dan [`ARCHITECTURE.md`](ARCHITECTURE.md) §1A). Demo publik TITIS Core berfungsi dengan konten sintetis fiktif. Sumber keputusan ada di [`PRD.md`](PRD.md).
 
@@ -92,7 +92,7 @@ Phase 0 **belum dimulai**, dan tidak ada gate yang sudah dilalui. Backend, datab
 
 | Aspek | Status |
 |---|---|
-| Dokumentasi | `PRD.md` Revisi 5 `Approved` sebagai baseline charter; dokumen lain `Ready for Owner Review`; Documentation Repair Phase 1 selesai 21 November 2026; penerimaan Owner atas DOC-04 belum tercatat |
+| Dokumentasi | `PRD.md` Revisi 5 `Approved` sebagai baseline charter; dokumen lain `Ready for Owner Review`; Documentation Repair Phase 1 selesai 21 November 2026; **DOC-05 selesai 6 Desember 2026** (pencatatan PD-25 dan penyelarasan dokumen); penerimaan Owner atas DOC-04 belum tercatat |
 | Market Validation | Not Started |
 | Product Implementation | Not Started (P1-01–P1-08 `Not Started`) |
 | Technical Experiment (Phase 1) | Working demo: TITIS Core public pages, health API, local PostgreSQL, unit & E2E tests |
