@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  /* TITIS Design System — provisional tokens from DESIGN.md §4.
+     Font families fall back to system stacks because the proposed font
+     licenses are not verified yet. */
+  --color-ink: #0f1a3f;
+  --color-ink-soft: #1b2a5e;
+  --color-paper: #f4f5f2;
+  --color-stone: #3d4668;
+  --color-stone-soft: #5c6582;
+  --color-accent: #f2b01e;
+  --color-mist: #e8eaf3;
+  --color-mist-soft: #c3c8de;
+  --color-line: #d9dcd4;
+  --color-line-dark: #5a6699;
+
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-editorial: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-editorial text-stone antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink-soft);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .section-space {
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+  }
+}
