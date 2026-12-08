@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "TITIS — Integrated Business Website",
-  description: "Website company profile dengan satu solusi operasional berbasis web yang menghubungkan perusahaan dengan pelanggannya.",
+  description: "TITIS is an integrated business website that combines a premium company profile with one client-specific operational feature."
 };
 
 export default function RootLayout({
