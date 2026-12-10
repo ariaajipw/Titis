@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Dokumen | AI Development Governance — aturan perilaku AI agent |
-| Status dokumen | **Ready for Owner Review** — draft Revisi 8; belum Approved. Tidak mengubah keputusan produk/teknis yang telah disetujui dan tidak menggantikan baseline sampai disetujui Owner |
-| Revisi | 8 — 2026-12-03 (draft) |
+| Status dokumen | **Approved** — Revisi 9 (2026-12-11); tidak mengubah keputusan produk/teknis yang telah disetujui |
+| Revisi | 9 — 2026-12-11 |
 | Owner / pengambil keputusan | Aria — satu-satunya pihak yang dapat menyetujui keputusan |
 
 Dokumen ini mengatur **cara agent bekerja**; ia tidak mendefinisikan produk, tidak menetapkan teknologi, dan bukan tutorial coding. Setelah status dokumen menjadi `Approved` oleh Project Owner, aturan ini mengikat setiap AI agent yang bekerja di repository TITIS. Selama statusnya masih `Ready for Owner Review`, dokumen ini adalah draft dan tidak boleh diperlakukan sebagai persetujuan baru atau sebagai pengganti instruksi Owner serta keputusan proyek yang sudah `Approved`. Agent tidak boleh menyimpulkan bahwa draft ini telah disahkan hanya karena file berada di repository.
@@ -108,10 +108,21 @@ Agent wajib membaca `AGENTS.md` lengkap. Untuk enam dokumen utama, agent wajib m
 1. Baca `PRD.md` §0 dan `PRD.md` §14 (status dokumen, status keputusan, dan Decision Register terbaru).
 2. Baca bagian relevan di `ARCHITECTURE.md` dan `DESIGN.md`, serta bagian `PRD.md` yang terkait task.
 3. Baca entri task di `TASK.md`: ID, dependensi, kriteria selesai, dan gate terkait (`TASK.md` §3).
-4. Pastikan dependensi task berstatus `Done` dan gate yang menjadi syaratnya sudah dinyatakan lolos oleh Owner. Jika tidak, **berhenti dan laporkan**.
+4. Pastikan dependensi task berstatus `Done` dan gate yang menjadi syaratnya sudah dinyatakan lolos oleh Owner. Jika tidak, **berhenti dan laporkan**. Pengecualian hanya berlaku untuk syarat G2 pada pekerjaan frontend publik yang secara eksplisit termasuk lingkup PD-26 (§3.1); dependensi dan prasyarat lain tetap wajib dipenuhi.
 5. Tuliskan rencana singkat sebelum mengubah file.
-6. Sebelum implementasi frontend, baca PD-24 dan `ARCHITECTURE.md` §11. Jangan mengganti frontend baseline, memilih hosting, atau menganggap Next.js sebagai pengganti backend operasional tanpa keputusan Owner.
+6. Sebelum implementasi frontend, baca PD-24, `PRD.md` §14 bila pekerjaan termasuk lingkup PD-26 (§3.1), dan `ARCHITECTURE.md` §11. Jangan mengganti frontend baseline, memilih hosting, atau menganggap Next.js sebagai pengganti backend operasional tanpa keputusan Owner.
 7. Jika task membutuhkan keputusan yang masih `Open` atau `Proposed`, **berhenti dan laporkan**. Jangan mengisi kekosongan dengan asumsi, termasuk backend, database, authentication, hosting, rendering, schema, deployment, atau modul.
+
+### 3.1 Pengecualian terbatas PD-26 — frontend publik sebelum G2
+
+PD-26 (`PRD.md` §14) mengizinkan pekerjaan frontend publik dalam batas yang ditetapkan di sana tanpa menunggu G2. Agent **tidak boleh** menghentikan pekerjaan tersebut semata-mata karena G2 belum `Lolos`. `PRD.md` §14 adalah satu-satunya sumber lengkap lingkup, izin, dan larangan PD-26; isinya tidak diulang di sini. Ketentuan yang mengikat agent:
+
+- Pengecualian ini **hanya** menyangkut syarat G2 bagi pekerjaan yang secara eksplisit termasuk lingkup PD-26. Izin ini **tidak** mengubah status Product Implementation, **tidak** memulai Phase 3, dan **bukan** pernyataan bahwa G2 telah `Lolos`. Phase 3 dan implementasi produk di luar lingkup PD-26 tetap wajib memenuhi G2. Semua dependensi dan prasyarat selain syarat G2 yang dikecualikan untuk pekerjaan PD-26 tetap wajib dipenuhi.
+- Output design system dan komponen presentasional pra-G2 bersifat **provisional** dan wajib ditinjau ulang pada G2/P2-02.
+- Selama OD-08 masih `Open`, jangan menetapkan strategi rendering per halaman atau arsitektur final, termasuk batas Server/Client.
+- Komponen pra-G2 tetap presentasional: tanpa data fetching dan tanpa state global; interaktivitas diisolasi dalam komponen kecil.
+- Keputusan desain yang masih `Open` atau `Proposed` tidak boleh diperlakukan sebagai `Approved`.
+- Jika scope pekerjaan tidak jelas apakah termasuk PD-26, **berhenti dan minta klarifikasi Owner** sebelum mengerjakan.
 
 ---
 
@@ -156,7 +167,7 @@ Agent **tidak boleh**:
 20. Memperluas scope dengan alasan "reusable Core", atau membuat abstraksi/komponen generik sebelum pola berulang terbukti.
 21. Menjadikan dokumen legacy sebagai sumber keputusan aktif, menyalinnya ke direktori TITIS, atau menjadikan folder legacy sebagai dependency yang wajib tersedia.
 22. Mencampur komponen reusable dengan kebutuhan khusus klien tanpa evaluasi batas dan dampak.
-23. Memulai Phase 0 atau implementasi tanpa memenuhi prasyarat dan gate, atau menganggap DOC-01/PD-15/PD-16 sebagai bukti bahwa G0 sudah `Lolos`.
+23. Memulai Phase 0 atau implementasi tanpa memenuhi prasyarat dan gate, atau menganggap DOC-01/PD-15/PD-16 sebagai bukti bahwa G0 sudah `Lolos`. Pengecualian PD-26 hanya berlaku bagi pekerjaan frontend publik pra-G2 yang tercakup `PRD.md` §14; pengecualian itu tidak mengizinkan memulai Phase 0 tanpa prasyarat, melewati G0, atau melewati gate lain selain pengecualian terbatas atas syarat G2 yang diatur di §3.1.
 
 **Klarifikasi developer tooling:** Larangan pada §5 yang menyangkut arsitektur produk, plugin architecture, dependency, layanan pihak ketiga, dan abstraksi berlaku terhadap produk TITIS serta implementasinya. Larangan tersebut tidak otomatis melarang penggunaan atau konfigurasi developer tooling seperti OpenCode, ECC, MCP, atau Hermes. Namun, perubahan developer tooling tetap harus berada dalam scope task, tidak boleh mengubah konfigurasi global, provider, credential, atau file di luar scope tanpa otorisasi Owner, dan tidak boleh menjadikan tooling eksternal sebagai dependency agar dokumen/proyek TITIS dapat dipahami.
 
@@ -217,6 +228,16 @@ Skills adalah panduan kerja yang dimuat saat relevan; skills bukan keputusan pro
 | `tdd-workflow` | Saat mengimplementasikan fitur, memperbaiki bug, atau mengubah perilaku kode yang dapat diuji. | Target coverage yang disebut skill, termasuk 80%+, bukan acceptance criterion TITIS kecuali ditetapkan oleh task atau Owner. |
 | `verification-loop` | Saat memverifikasi perubahan implementasi sebelum menyatakan task selesai. | Sesuaikan tahap dengan stack dan acceptance criteria; tahap yang tidak dijalankan harus dilaporkan `NOT RUN`. |
 | `security-review` | Saat perubahan menyentuh autentikasi, otorisasi, input, data, API, integrasi, secret, atau deployment. | Temuan dan rekomendasi tidak otomatis menjadi keputusan arsitektur atau izin untuk mengubah kontrol keamanan. |
+
+**Skill UI proyek (`.opencode/skills/`):**
+
+| Kebutuhan | Skill | Path |
+|---|---|---|
+| Animasi, motion, transisi | `ux-motion` | `.opencode/skills/ux-motion/SKILL.md` |
+| Layout, formulir, loading, usability | `ui-principles` | `.opencode/skills/ui-principles/SKILL.md` |
+| Navigasi, carousel, sheet, tooltip, spacing, input patterns | `ui-patterns` | `.opencode/skills/ui-patterns/SKILL.md` |
+
+Muat hanya skill yang relevan; boleh memuat lebih dari satu bila tugas mencakup beberapa area, tetapi ketiganya tetap terpisah. Jangan menyalin prinsip skill ke dokumen proyek atau menggabungkannya, dan jangan membuat skill atau file dokumentasi tambahan.
 
 Urutan otoritas tetap: instruksi Owner dan keputusan `Approved` → dokumen kanonis TITIS → `AGENTS.md` yang telah `Approved` → skill/tool guidance. Jika instruksi skill bertentangan dengan aturan atau keputusan yang lebih tinggi, ikuti sumber yang lebih tinggi, lalu laporkan konflik bila berdampak pada task. Skill boleh menyarankan praktik; skill tidak boleh menetapkan acceptance criteria, stack, dependency, status keputusan, atau scope baru.
 
@@ -325,5 +346,24 @@ Jangan menggunakan klaim "sudah konsisten" tanpa hasil pemeriksaan yang dapat di
 | 6 | 2026-11-09 | Konsolidasi DOC-03: menegaskan enam dokumen sebagai sumber kebenaran, larangan asumsi terhadap keputusan `Open`/`Proposed`, batas reusable Core vs Client-Specific Layer, audit ketergantungan eksternal, penguatan keamanan dan pelaporan `NOT RUN`/`NOT VERIFIED`, serta penggunaan backup/`diff -u` bila bukan Git repository. |
 | 7 | 2026-11-10 | DOC-04: Menetapkan aturan permanen organisasi dokumentasi — enam dokumen utama di root, semua supporting docs di `docs/` dengan struktur folder kategori; memperbarui referensi path; audit OD-07 konflik K-01–K-07. Koreksi pasca-verifikasi (DOC-04-REPAIR): header diselaraskan ke Revisi 7 dan hubungan §2/§2.1 diperjelas. |
 | 8 | 2026-12-03 | Draft untuk Owner Review: memperjelas status draft dan otoritas dokumen/bukti; mengoptimalkan pembacaan dokumen; membedakan batas produk dan developer tooling; mendefinisikan Project Owner/Client Business Owner; menambahkan tata penggunaan skills dan multi-agent; memperbaiki pelaporan file dan redaksi RLS. Tidak mengubah keputusan produk atau teknis. |
+| 9 | 2026-12-11 | Penyelarasan PD-26 dan UI skills: menambahkan §3.1 (pengecualian terbatas frontend publik pra-G2 yang hanya menyangkut syarat G2 bagi pekerjaan dalam lingkup PD-26), rujukan pengecualian pada §3 butir 4 dan 6 serta §5 butir 23, dan panduan pemuatan skill UI proyek `ux-motion`, `ui-principles`, `ui-patterns`. Tidak mengubah keputusan produk/teknis, gate, atau status task. |
 
 Riwayat revisi 1–4 tidak tersedia di dalam dokumen ini dan tidak direkonstruksi.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
