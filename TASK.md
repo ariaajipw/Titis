@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Dokumen | Execution Roadmap — urutan eksekusi, gate, dan status task |
-| Status dokumen | **Ready for Owner Review** — revisi konsolidasi DOC-03, perbaikan pasca-verifikasi DOC-04, amendment protokol P0-01 (D1–D8), dokumentasi Keputusan Owner G17/G19, pencatatan acceptance Owner P0-01, **Documentation Repair Phase 1 (OD-07/D4-D14, BD-02, revision metadata)**, dan **rekonsiliasi dokumentasi P0-05 (indeks, acceptance draft, koreksi backup, K-09)**; Phase 0–2 terperinci; Phase 3–6 berupa placeholder; bukan Approved |
-| Revisi | 24 — 2026-12-06 |
+| Status dokumen | **Ready for Owner Review** — revisi konsolidasi DOC-03, perbaikan pasca-verifikasi DOC-04, amendment protokol P0-01 (D1–D8), dokumentasi Keputusan Owner G17/G19, pencatatan acceptance Owner P0-01, **Documentation Repair Phase 1 (OD-07/D4-D14, BD-02, revision metadata)**, dan **rekonsiliasi dokumentasi P0-05 (indeks, acceptance draft, koreksi backup, K-09)**, serta **pencatatan PD-26 (izin terbatas frontend publik)**; Phase 0–2 terperinci; Phase 3–6 berupa placeholder; bukan Approved |
+| Revisi | 25 — 2026-12-10 |
 | Owner | Aria |
 | Sumber | `PRD.md` (keputusan dan status), `ARCHITECTURE.md`, `DESIGN.md`, `AGENTS.md` |
 
@@ -44,9 +44,11 @@ Tiga hal dibedakan agar tidak menimbulkan kesan keliru:
 |---|---|---|
 | Penyusunan dan review dokumentasi | **Documentation Consolidation Complete; DOC-04 organization/repair complete** — `PRD.md` Revisi 5 `Approved` sebagai baseline charter; **DOC-03 diterima Owner**; organisasi dokumentasi DOC-04 dan perbaikan pasca-verifikasi selesai; semua enam dokumen `Ready for Owner Review`; **penerimaan Owner atas DOC-04 belum tercatat** | DOC-01, DOC-02, DOC-03, DOC-04 (§4) |
 | Market Validation | **Not Started** (belum ada wawancara atau observasi) | Persiapan P0-01–P0-04 dan P0-04-REVIEW `Done`; P0-05–P0-07 `Not Started`; **OD-07 `Approved`** (Owner Decision 13 November 2026; klarifikasi 21 November 2026); **BD-01 CLOSED/RESOLVED**; **BD-02 CLOSED/RESOLVED**; P0-05 hanya menunggu operational readiness dan tetap `Not Started` |
-| Product Implementation | **Not Started** | Dimulai paling cepat setelah G2 |
+| Product Implementation | **Not Started** | Dimulai paling cepat setelah G2, dengan **pengecualian terbatas PD-26** untuk frontend publik; batas dan lingkup sepenuhnya di `PRD.md` §14 |
 
 Status Phase 0 berubah menjadi `In Progress` **hanya** ketika ada task `P0-xx` yang berstatus `In Progress`. Review dokumen tidak mengubahnya. `README.md` merujuk tabel ini dan tidak menetapkan status sendiri. Persetujuan PD-15/PD-16 dan penyelesaian DOC-01 **tidak** berarti Phase 0 sudah dimulai atau G0 sudah dilalui.
+
+> **Pengecualian terbatas PD-26 (10 Desember 2026):** izin frontend publik diatur sepenuhnya di `PRD.md` §14. (1) Izin tersebut **tidak** mengubah status `Product Implementation`; (2) izin Owner **tidak** berarti pekerjaan sudah dimulai; (3) izin tersebut **tidak** memulai Phase 3; (4) izin tersebut **tidak** menggantikan atau melewati G2.
 
 ---
 
@@ -1222,6 +1224,7 @@ Rubrik ini dirancang **kompatibel penuh** dengan template Validation Evidence Lo
 | 22 | 2026-12-06 | Menambahkan referensi `docs/SECURITY.md` v0.2 (Draft — for Owner Review; not Approved) sebagai dokumen input P1-08 untuk review PD-17. Tidak ada status task, gate, atau keputusan `Proposed`/`Open` yang diubah. |
 | 23 | 2026-12-06 | **Persetujuan SECURITY.md v0.2 dan task P1-09**: Owner menyetujui `docs/SECURITY.md` v0.2 (status `Approved`; versi tetap 0.2); menambahkan P1-09 Telaah Regulasi Perlindungan Data Pribadi (Not Started; sebelum G4 dan sebelum pemrosesan data klien sungguhan); mencatat tindak lanjut evaluasi status `FAIL` pada §4. Tidak mengubah PD-17, keputusan `Open`, P0-05, P1-08, atau gate G0–G4. |
 | 24 | 2026-12-06 | **Pencatatan PD-25 (arah platform)**: Owner memilih Supabase dan Cloudflare sebagai platform TITIS (PD-25 Approved); komponen Supabase, produk Cloudflare, jalur akses database, rendering (OD-08), backend, authentication, testing, isolasi data (OD-04), dan model deployment tetap mengikuti OD-03/OD-04. Menambahkan DOC-05 (pencatatan PD-25 dan penyelarasan dokumen; selesai) dan DOC-06 (penyelarasan docs/SECURITY.md; Not Started). Tidak mengubah status OD-03/OD-04 atau gate. |
+| 25 | 2026-12-10 | **Pencatatan PD-26 (izin terbatas frontend publik)**: menambahkan pengecualian terbatas pada §2 yang merujuk `PRD.md` §14; status `Product Implementation` tetap `Not Started`, izin tidak berarti pekerjaan sudah dimulai, Phase 3 tidak dimulai, dan G2 tidak digantikan atau dilewati. Tidak mengubah G0, G2, status Phase 0/P0-05, dependensi Phase 3, maupun gate lainnya. |
 
 > **Catatan riwayat:** path `docs/...` pada entri 8–10 mencerminkan lokasi final setelah DOC-04 (Revisi 11); pada saat entri tersebut dibuat, file masih berada di root. Isi dan tanggal entri tidak diubah.
 
