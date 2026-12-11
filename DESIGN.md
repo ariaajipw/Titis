@@ -19,6 +19,16 @@
 
 ## 1. Design Philosophy
 
+### Cakupan desain
+
+| Lapisan | Cakupan |
+|---|---|
+| **TITIS Product Design System** | Fondasi bersama untuk proyek klien: struktur token, peran semantik, prinsip spacing, aksesibilitas, interaksi, motion, dan pola komponen yang terbukti reusable. Tidak menentukan satu identitas visual untuk semua klien. |
+| **Client Brand Identity** | Warna, tipografi, imagery, copywriting, art direction, dan ekspresi motion mengikuti kebutuhan dan brand brief tiap klien. Ruang Teduh adalah contoh implementasi pertama. |
+| **TITIS Brand Identity** | Identitas website marketing TITIS (`tts-site`), terpisah dari website bisnis klien. Usulan visualnya ada di §4 dan §19. |
+
+**Urutan pengembangan:** Public Ruang Teduh → Owner Dashboard (setelah otorisasi dan spesifikasi tersendiri) → website marketing TITIS (`tts-site`). Public dan Owner Dashboard adalah area berbeda pada website/domain bisnis klien; dashboard bersifat privat (PD-20).
+
 **Premium Design = Art Direction + Visual Quality + User Experience + Interaction + Technical Quality.**
 
 Nilai jual TITIS adalah **Premium Digital Presence** (`PRD.md` §1.1). Karena kata *premium* subjektif, dokumen ini mengubahnya menjadi standar yang dapat diperiksa (§3).
@@ -81,11 +91,15 @@ Sebelum membuat layout atau kode, tulis tiga pernyataan singkat. Ketiganya menja
 |---|---|
 | **Visual thesis** | Satu kalimat tentang suasana, material, dan energi desain |
 | **Content plan** | Urutan section dan tugas masing-masing (mis. hero, pendukung, detail, ajakan akhir) |
-| **Interaction thesis** | Dua sampai tiga gagasan motion yang mengubah rasa halaman (bukan sekadar "tambah animasi") |
+| **Interaction thesis** | Kebutuhan interaksi tiap halaman dan alasan memilih motion atau perilaku native (§10). |
 
 Contohnya ada di §19.
 
 Jangan menerapkan satu desain default untuk semua jenis bisnis.
+
+### 2.3 Dokumentasi khusus klien (direncanakan)
+
+Dokumen tingkat produk TITIS tetap di lokasi kanonisnya. Dokumen desain khusus Ruang Teduh direncanakan di `docs/clients/ruang-teduh/`: `BRAND.md` untuk identitas visual dan brand brief, serta `HOME-SPEC.md` untuk spesifikasi Beranda. Lokasi ini mengikuti tata kelola dokumentasi `AGENTS.md` §2.1 dan tidak menggantikan Decision Register. Pembuatan folder dan kedua dokumen menunggu otorisasi tersendiri.
 
 ---
 
@@ -119,11 +133,15 @@ Ambang lulus (mis. berapa kriteria harus "Memenuhi") **belum ditetapkan** dan me
 
 ## 4. Visual System
 
-### 4.1 Identitas visual TITIS sendiri (Proposed)
+§4.1–§4.3 berisi usulan visual untuk `tts-site`. Palet, font, skala tipografi, spacing, grid, dan radius di bagian tersebut bukan default proyek klien atau nilai token Core. §4.4 memuat prinsip imagery lintas proyek.
+
+### 4.1 TITIS Brand Identity — `tts-site` (Proposed; penerapan Deferred)
+
+Palet, motif titik, dan pasangan font di bagian ini tetap `Proposed`. Penerapannya ditunda sesuai urutan pengembangan di §1; struktur halaman `tts-site` belum diputuskan.
 
 Identitas pada mockup (§19) adalah **usulan baru**. Identitas warisan (krem, navy, hijau, koral; JetBrains Mono) tidak dilanjutkan otomatis dan nilai tokennya tetap `BELUM TERVERIFIKASI`; Owner memutuskan (§22).
 
-**Gagasan:** *titis* berarti tepat sasaran. Motif yang diwariskan ke seluruh desain adalah **satu titik yang jatuh tepat pada tempatnya**, hadir sebagai tanda baca pada judul, bukan sebagai dekorasi tambahan.
+**Gagasan:** *titis* berarti tepat sasaran. Motif yang diusulkan untuk `tts-site` adalah **satu titik yang jatuh tepat pada tempatnya**, hadir sebagai tanda baca pada judul, bukan sebagai dekorasi tambahan.
 
 | Peran | Nama | Hex | Pemakaian |
 |---|---|---|---|
@@ -223,16 +241,18 @@ Cakupan minimum:
 
 Aturan:
 
-- Peran token tetap; **nilainya dapat diatur per klien**.
+- **Pemetaan token (Proposed):** TITIS Product Design System mendefinisikan peran semantic token, misalnya `surface`, `text`, `accent`, `border`, dan `focus`. Client Brand Identity menyediakan nilai visual untuk mengisi peran tersebut berdasarkan brand brief masing-masing klien. Nilai brand marketing TITIS (`tts-site`) bukan nilai bawaan atau fallback untuk proyek klien.
 - `danger` dipisahkan dari `primary` dan `accent`.
 - Token dinyatakan sebagai variabel CSS agar tidak mengikat framework (OD-03).
 - Tidak ada theme engine dinamis atau editor tema runtime.
 - Setiap nilai token baru diperiksa kontrasnya (target AA) sebelum dipakai.
 - Perubahan tingkat komponen yang berlaku lintas proyek diperlakukan sebagai perubahan Core dan dievaluasi dampaknya.
 
-### 5.3 Komponen fondasi (Proposed)
+### 5.3 Komponen fondasi TITIS Product Design System (Proposed)
 
-Typography system, color tokens, spacing, layout system (grid, container), tombol, formulir, navigasi, card (hanya bila menjadi wadah interaksi), galeri, section patterns, dan animation patterns. Komponen dipakai ulang; kombinasi pada tiap klien berbeda.
+Typography system, color tokens, spacing, layout system (grid, container), tombol, formulir, navigasi, card (hanya bila menjadi wadah interaksi), galeri, section patterns, dan animation patterns. Pola dapat dipakai ulang dalam satu proyek; kombinasi pada tiap klien berbeda.
+
+Token dan komponen dari satu proyek tetap di lapisan klien. Promosi ke Core memerlukan bukti penggunaan lintas proyek, evaluasi dampak, ADR, dan persetujuan Owner (`ARCHITECTURE.md` §3.3, `AGENTS.md` §6).
 
 ### 5.4 Kustomisasi per klien
 
@@ -260,6 +280,12 @@ Identitas klien selalu diturunkan dari brand brief klien, bukan dari identitas T
 
 Halaman: beranda, tentang, layanan atau produk (katalog informasi, tanpa commerce engine), portofolio dan studi kasus, tim, mitra dan klien, testimoni, berita atau artikel, acara, karier, FAQ, dan kontak. **Tidak semua perusahaan membutuhkan semuanya**; halaman dipilih dan diurutkan per klien. Pola section baru diajukan sebagai komponen Core hanya jika terbukti dipakai lebih dari satu proyek.
 
+**Public Ruang Teduh.** Lima route terpisah sesuai kebutuhan studio: **Beranda, Kelas, Cara Bergabung, Tentang, dan Kontak**. Beranda merangkum empat halaman lain dan mengarahkan pengunjung ke halaman tujuan. Cara Bergabung hanya menjelaskan langkah informasional, termasuk menghubungi studio atau datang langsung ke studio.
+
+**CTA WhatsApp.** Setiap CTA WhatsApp membuka langsung kanal WhatsApp resmi studio. Tidak ada formulir sebelum membuka WhatsApp yang meminta nama, nomor telepon, pilihan kelas, atau data pengunjung lainnya. Public tidak melakukan booking, mengumpulkan atau memproses data pengunjung, maupun menjalankan simulasi operasional. Tautan langsung ini tidak memberi izin untuk integrasi WhatsApp.
+
+**Batas pra-G2.** Lingkup lengkap mengikuti PD-26 (`PRD.md` §14; `AGENTS.md` §3.1). Public terbatas pada UI presentasional dengan konten statis dan interaksi lokal, tanpa data fetching, state global, backend, database, autentikasi, integrasi layanan eksternal, deployment, atau fitur operasional. Kontak awal hanya berupa tautan email atau WhatsApp tanpa pemrosesan di server. Hasil pra-G2 bersifat provisional dan ditinjau di G2/P2-02. OD-08, strategi rendering per halaman, dan batas Server/Client tidak ditetapkan di sini.
+
 ### 6.2 Aturan konten dan hero
 
 - **Hero** membuka dengan hal paling khas dari dunia bisnis klien (judul, gambar, interaksi) dan menetapkan identitas serta janji.
@@ -277,8 +303,10 @@ Halaman: beranda, tentang, layanan atau produk (katalog informasi, tanpa commerc
 |---|---|
 | Navigasi | Mudah menemukan informasi utama; struktur sederhana; posisi saat ini jelas |
 | Conversion path | Satu aksi utama per halaman; jalur dari kedatangan sampai tindakan pendek |
-| Formulir | Seminimal mungkin; label jelas; validasi dan pesan error yang spesifik; konfirmasi setelah dikirim |
+| Formulir (jika diotorisasi) | Seminimal mungkin; label jelas; validasi dan pesan error yang spesifik; konfirmasi setelah dikirim |
 | Usability | Informasi penting tidak tersembunyi di balik interaksi; konten tetap dapat dipakai tanpa JavaScript (§10) |
+
+Panduan komponen, form, dan state (§5.3, §7–§9) tidak memberi izin untuk membuat pengumpulan data, booking, atau fitur operasional pada Public pra-G2 (§6.1).
 
 **Pengujian UX (Proposed):** uji perjalanan pengunjung berbasis tugas, mis. "temukan layanan X" dan "hubungi perusahaan", pada HP dan desktop. Jumlah penguji dan kriteria lulus ditetapkan per proyek.
 
@@ -286,11 +314,11 @@ Halaman: beranda, tentang, layanan atau produk (katalog informasi, tanpa commerc
 
 ## 8. Customer & Dashboard UI
 
-Tiga pengalaman dibedakan. Ketiganya berada pada domain perusahaan yang sama (`ARCHITECTURE.md` §3) dan **harus nyaman digunakan di HP maupun desktop**.
+Tiga pengalaman dibedakan. Ketiganya berada pada domain bisnis klien yang sama (`ARCHITECTURE.md` §3) dan **harus nyaman digunakan di HP maupun desktop**.
 
 | Permukaan | Karakter | Prinsip |
 |---|---|---|
-| **Public Company Profile UI** | Boleh editorial dan ekspresif | Identitas kuat; motion sesuai level (§10) |
+| **Public Company Profile UI** | Boleh editorial dan ekspresif | Identitas kuat; motion sesuai kebutuhan tiap halaman (§10) |
 | **Customer-Facing Operational UI** (pemesanan, pendaftaran, tiket, permintaan layanan) | Jelas dan efisien, selaras dengan brand klien | Alur pendek yang mudah diselesaikan di HP; formulir, validasi, konfirmasi, dan status yang jelas; **tanpa smooth scroll dan parallax** |
 | **Owner Dashboard** (privat, khusus owner yang login) | Fungsional, padat informasi seperlunya | Keterbacaan, kecepatan, aksi utama (konfirmasi, ubah status) yang mudah dijangkau; token brand terbatas; **tanpa smooth scroll, parallax, atau motion berat** |
 
@@ -320,19 +348,19 @@ Aturan: interaksi menjawab tindakan pengguna (membuka, memperluas, mengonfirmasi
 
 ## 10. Motion System (Proposed)
 
-Motion **opsional**; level dipilih per klien pada design review. Level default `Open` (OD-10).
+Motion **opsional** dan dipilih per halaman pada design review. Lenis adalah library smooth scroll yang ditetapkan untuk kebutuhan scroll animation di Public. DESIGN.md tidak menetapkan halaman mana yang memakainya; penggunaan per halaman ditentukan dalam spesifikasi halaman (misalnya HOME-SPEC) dan design review. Halaman tanpa kebutuhan scroll animation menggunakan native scrolling. Larangan penggunaan di Dashboard dan formulir mengikuti §17.2. Level M0–M3 menggambarkan kompleksitas, bukan paket library yang wajib dipasang. Level default Core tetap `Open` (OD-10).
 
 | Level | Teknologi | Pengalaman |
 |---|---|---|
-| M0 | CSS | Interaksi native dan transisi sederhana; tanpa animasi kompleks. Selalu tersedia, termasuk untuk reduced motion |
+| M0 | Native browser / CSS | Native scrolling dan feedback sederhana. Selalu tersedia, termasuk sebagai fallback reduced motion |
 | M1 | GSAP | Hero entrance, reveal, stagger, dan transisi |
-| M2 | GSAP + ScrollTrigger + Lenis | Scroll choreography, parallax, pinned section, dan storytelling |
+| M2 | Lenis untuk smooth scroll; GSAP dan ScrollTrigger sesuai kebutuhan efek | Scroll choreography, parallax, pinned section, dan storytelling jika bermanfaat |
 | M3 | M2 + Three.js | Pengalaman 3D/WebGL yang terintegrasi dengan scroll |
 
 Posisi tiap level:
 
 - **M1** tersedia sebagai tingkat ringan.
-- **M2** adalah **target pengalaman premium** untuk website yang karakter dan tujuannya cocok, **bukan kewajiban** semua proyek.
+- **M2** dipakai jika gerak berbasis scroll punya tujuan desain yang jelas pada halaman itu.
 - **M3** adalah opsi lanjutan, bukan kewajiban.
 - **M0** dan reduced motion selalu didukung.
 
@@ -343,18 +371,18 @@ Posisi tiap level:
 | CSS | Hover, focus, active, dan transisi sederhana |
 | GSAP | Mengatur animasi, timeline, dan urutan gerakan |
 | ScrollTrigger | Animasi yang mengikuti posisi atau progres scroll |
-| Lenis | Rasa scrolling, terutama wheel/trackpad desktop |
+| Lenis | Smooth scrolling untuk efek berbasis scroll yang dipilih di spesifikasi halaman Public |
 | Three.js | Pengalaman 3D yang memang membutuhkan WebGL (§11) |
 
 ### 10.2 Pengamanan
 
 1. Native touch scrolling tidak diganggu.
 2. Konten tetap tersedia tanpa JavaScript.
-3. `prefers-reduced-motion` dihormati; M0 dipakai sebagai gantinya.
-4. Fitur motion dimuat secara kondisional sesuai level, tidak dimuat bila tidak dipakai.
+3. Saat `prefers-reduced-motion` aktif, gunakan native scrolling tanpa Lenis, pin, parallax, atau gerak kontinu. Konten dan CTA tersedia langsung tanpa menunggu animasi.
+4. Muat motion hanya pada halaman yang memerlukannya. Jika motion gagal dimuat, konten dan navigasi tetap dapat digunakan dengan perilaku native.
 5. Customer-Facing Operational UI dan Owner Dashboard tidak memakai smooth scroll atau parallax (§8).
 6. Motion yang hanya dekoratif dibuang; setiap motion harus memperkuat hierarki visual.
-7. Dampak motion terhadap performa dan aksesibilitas dievaluasi sebelum disetujui.
+7. Sebelum menyetujui motion, uji keyboard, fokus, anchor, back/forward, dan touch. Pastikan efek berhenti saat keluar halaman dan ukur biaya JavaScript serta rendering (§13).
 
 ### 10.3 Lisensi GSAP
 
@@ -396,16 +424,20 @@ WCAG 2.2 AA adalah **target kualitas yang diusulkan**. Metode pemeriksaan:
 | Automated testing | Alat audit otomatis pada halaman kunci | Otomatis |
 | Manual review | Tinjauan kriteria yang tidak terdeteksi alat | Manual |
 
+**Skenario uji Public (usulan).** Uji menu dan CTA dengan keyboard dan screen reader; periksa urutan fokus, fokus yang tidak tertutup header, landmark, heading, label, dan kontras pada state yang dipakai. Uji juga zoom/reflow (§14), reduced motion, serta keterbacaan konten saat motion atau JavaScript tidak tersedia (§10.2).
+
 **Hasil audit otomatis tidak boleh menjadi satu-satunya bukti aksesibilitas.** Pemeriksaan manual dilaporkan terpisah. Elemen dekoratif disembunyikan dari teknologi bantu; elemen interaktif memakai elemen HTML asli.
 
 ---
 
 ## 13. Performa (Open — OD-09)
 
-Skor Lighthouse ≥ 90 pada semua kategori adalah **target warisan** yang dipakai sebagai titik awal diskusi, **bukan target universal**.
+**Target Owner untuk Public Ruang Teduh: PageSpeed ≥ 90.** Evaluasi per route; pemisahan route tidak menjamin skor. Usulan pengujian: ukur kategori Performance dengan profil mobile, catat kondisi dan pengulangan, serta periksa JavaScript awal, gambar, font, layout shift, motion, dan responsivitas. Gunakan Lighthouse lokal sebagai diagnosis pra-G2; laporkan terpisah dari PageSpeed Insights pada URL yang diotorisasi. Protokol final dan budget rinci tetap mengikuti OD-09.
+
+Skor Lighthouse ≥ 90 pada semua kategori adalah **target warisan**, bukan target universal.
 
 - Tetapkan **performance budget per proyek** (OD-09), dengan kondisi pengujian yang konsisten (profil perangkat, jaringan, jumlah pengulangan).
-- **Budget motion:** pustaka motion dimuat sesuai level; M2 dan M3 menambah JavaScript dan harus masuk budget. Three.js dimuat hanya bila scene dipakai.
+- **Budget motion:** hitung JavaScript dan biaya rendering dari efek yang benar-benar dipakai pada tiap route. Three.js dimuat hanya bila scene dipakai.
 - Optimalkan gambar (ukuran, format, pemuatan); minimalkan JavaScript; strategi pemuatan font dan batas jumlah keluarga.
 - Evaluasi strategi pengambilan konten (Static Config / Markdown atau API headless CMS; saat build atau saat permintaan) terhadap performa dan SEO.
 - **Bedakan skor lab dengan pengalaman pengguna di lapangan**; gunakan field metrics bila tersedia dan relevan.
@@ -415,7 +447,7 @@ Skor Lighthouse ≥ 90 pada semua kategori adalah **target warisan** yang dipaka
 
 ## 14. Responsive Design
 
-Pendekatan responsive dipertahankan; matriks viewport pengujian **belum dikunci** (OD-11) sampai desain proyek pertama diketahui. Jangan menulis angka turunan (jumlah viewport, varian, kasus uji) sebelum matriks final.
+Matriks viewport dan breakpoint **belum dikunci** (OD-11). Lebar yang dipakai untuk review sebelum keputusan final adalah target pengujian, bukan breakpoint atau standar global. Untuk review Public Ruang Teduh di 390 CSS px, periksa keterbacaan headline dan CTA, menu pada layar pendek, serta kontras dan reflow tanpa kontrol terpotong atau overflow halaman. Uji ulang pada sisi perubahan layout yang ditemukan dan pada zoom 200%.
 
 | Aspek | Yang dijelaskan per proyek |
 |---|---|
@@ -425,7 +457,7 @@ Pendekatan responsive dipertahankan; matriks viewport pengujian **belum dikunci*
 | Mobile navigation | Pola navigasi pada layar kecil |
 | Interaction | Perbedaan hover dan sentuh beserta alternatifnya |
 | Zoom | Perilaku pada zoom 200% |
-| Touch target | Ukuran target sentuh memadai (minimal 44 px pada mockup) |
+| Touch target | Ukuran area interaksi memadai; 44 px adalah acuan kenyamanan dari mockup, bukan minimum umum WCAG 2.2 AA |
 | Owner Dashboard | Data tetap terbaca di layar kecil; aksi utama mudah dijangkau; tidak ada fungsi yang hanya tersedia di desktop |
 
 Reflow: konten teks dapat dipakai pada lebar 320 CSS px tanpa scroll horizontal (acuan WCAG).
@@ -476,21 +508,21 @@ Kesiapan AI Search di sini berarti konten yang jelas, terstruktur, dan dapat dia
 
 ---
 
-## 17. Skill, Library, dan Framework Desain (Proposed)
+## 17. Skill, Library, dan Framework Desain
 
-Seluruh isi bagian ini adalah **kandidat**. Tech stack web (OD-03) dan pendekatan rendering (OD-08) tetap `Open`; pustaka motion di bawah bersifat framework-agnostic dan harus kompatibel dengan stack yang kelak dipilih. Menambah library atau skill baru membutuhkan persetujuan Owner.
+Frontend mengikuti PD-24: Next.js App Router, React, TypeScript, Tailwind CSS v4, dan custom TITIS Design System. shadcn/ui dan pustaka motion dipakai selektif. Detail stack di luar PD-24 (OD-03) dan pendekatan rendering (OD-08) tetap `Open`. Menambah library atau skill baru membutuhkan persetujuan Owner.
 
 ### 17.1 Skill AI agent
 
-**Kebijakan:** gunakan **satu skill desain frontend sebagai fondasi**, dengan standar TITIS di dokumen ini sebagai aturan utama. Jangan memasang banyak skill yang fungsinya tumpang tindih. Bila skill menyarankan library yang berbeda dari §17.2, aturan TITIS yang berlaku.
+Gunakan skill UI proyek yang relevan sesuai `AGENTS.md` §7.1. Daftar berikut adalah referensi kandidat tambahan; tidak menetapkan kewajiban memasang skill atau library.
 
 | Kandidat | Isi singkat | Catatan |
 |---|---|---|
-| Frontend Skill (OpenAI, repositori `openai/skills`) | Mewajibkan *visual thesis*, *content plan*, dan *interaction thesis* sebelum kode; komposisi terkendali dan hierarki berbasis imagery | Menyarankan Framer Motion untuk animasi; TITIS memakai GSAP sehingga saran itu tidak diikuti |
+| Frontend Skill (OpenAI, repositori `openai/skills`) | Mewajibkan *visual thesis*, *content plan*, dan *interaction thesis* sebelum kode; komposisi terkendali dan hierarki berbasis imagery | Menyarankan Framer Motion; rekomendasi skill tidak menetapkan dependency proyek |
 | `frontend-design` (tersedia di lingkungan Claude) | Arah estetika, tipografi, dan menghindari tampilan templated; alur rencana, tinjauan terhadap brief, bangun, kritik | Dibaca dalam sesi penyusunan mockup ini |
 | `gsap-skills` resmi GreenSock (`gsap-core`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-react`) | Panduan implementasi GSAP | Pelengkap untuk tugas motion, bukan pengganti skill fondasi |
 
-Pilihan skill fondasi ditetapkan Owner (§22). Isi dan versi skill dapat berubah; periksa saat diadopsi.
+Adopsi skill tambahan memerlukan persetujuan Owner (§22). Isi dan versi skill dapat berubah; periksa saat diadopsi.
 
 ### 17.2 Library motion dan 3D
 
@@ -500,17 +532,17 @@ Setiap library memiliki tugas, batas, fallback, dan kriteria penerimaan:
 |---|---|---|---|---|
 | CSS (M0) | Hover, focus, transisi sederhana | Tidak untuk koreksi urutan kompleks | — | Interaksi tetap berfungsi tanpa JS |
 | GSAP (M1) | Hero entrance, reveal, stagger, transisi | Hanya untuk gerak yang memperkuat hierarki | CSS atau tanpa animasi | Reduced motion dihormati; budget performa terpenuhi |
-| ScrollTrigger (M2) | Animasi berbasis scroll | Hanya pada halaman profil, bukan formulir atau dashboard | Konten statis berurutan | Tidak merusak scroll native sentuh; tidak ada loncatan layout |
-| Lenis (M2) | Rasa scrolling desktop | Hanya wheel/trackpad desktop; tidak di dashboard dan formulir | Scroll native | Fokus keyboard dan anchor tetap benar; mati saat reduced motion |
+| ScrollTrigger (M2) | Animasi berbasis scroll | Hanya untuk efek yang dibutuhkan pada halaman Public; tidak untuk formulir, alur operasional, atau dashboard | Konten statis berurutan | Tidak mengganggu native touch scrolling; tidak ada loncatan layout |
+| Lenis (M2) | Smooth scrolling pada halaman Public sesuai spesifikasi halaman | Tidak digunakan di Owner Dashboard atau formulir; smooth scrolling tidak boleh mengganggu aktivitas kerja atau pengisian input | Native scrolling | Native touch scrolling, fokus keyboard, dan anchor tetap berfungsi; Lenis nonaktif saat reduced motion |
 | Three.js (M3) | Satu scene 3D pada hero | Satu scene utama; bukan syarat proyek | Gambar statis atau poster | Fallback teruji; dispose benar; budget terpenuhi |
 
-Integrasi Lenis dengan ScrollTrigger didukung oleh dokumentasi Lenis. Bila React dipilih sebagai bagian stack, integrasi GSAP ke React dievaluasi saat itu.
+Integrasi Lenis dengan ScrollTrigger didukung oleh dokumentasi Lenis. Integrasi GSAP dengan React dievaluasi saat penggunaan GSAP dibutuhkan.
 
 ### 17.3 Framework dan tooling
 
 | Area | Status |
 |---|---|
-| Framework web | `Open` (OD-03, OD-08); token berupa variabel CSS agar tidak terikat framework CSS tertentu |
+| Framework web | Next.js App Router (`Approved`, PD-24); rendering per halaman tetap `Open` (OD-08). Token tetap memakai variabel CSS. |
 | Alat audit aksesibilitas dan performa otomatis | Kandidat; hasil otomatis tidak menjadi satu-satunya bukti (§12) |
 | Pengujian visual dan interaksi dengan browser otomatis (mis. Playwright) | Kandidat untuk memverifikasi mockup dan implementasi |
 
@@ -560,9 +592,9 @@ Token tipografi dan layout diukur dari render nyata (alat pengembang peramban) p
 
 ---
 
-## 19. Mockup Awal Company Profile TITIS (Proposed)
+## 19. Eksplorasi Visual Website Marketing TITIS (`tts-site`) — Proposed; penerapan Deferred
 
-Mockup beranda desktop: [TITIS — Mockup awal company profile](https://claude.ai/artifact/TsfZTHxErigKL63fSrwEKN). Status **Proposed**; belum disetujui Owner.
+Referensi beranda desktop `tts-site`: [TITIS — Mockup awal company profile](https://claude.ai/artifact/TsfZTHxErigKL63fSrwEKN). Eksplorasi ini tetap `Proposed` dan penerapannya `Deferred`. Ini bukan mockup Public Ruang Teduh dan tidak menetapkan struktur halaman `tts-site`.
 
 | Pernyataan | Isi |
 |---|---|
@@ -570,7 +602,7 @@ Mockup beranda desktop: [TITIS — Mockup awal company profile](https://claude.a
 | Content plan | Hero (janji dan ajakan) → gambaran sistem: website publik dan dashboard privat → cara kerja dengan validasi lebih dulu → ajakan akhir dan kontak |
 | Interaction thesis | Satu momen masuk pada hero (judul lalu titik); fokus dan hover yang menjawab tindakan; tidak ada motion tersebar pada section lain |
 
-Yang dipakai dari desain di atas: palet dan tipografi §4, motif titik sebagai tanda baca, perataan kiri, ritme section dan jarak §4.3.
+Yang dieksplorasi pada desain di atas: palet dan tipografi §4, motif titik sebagai tanda baca, perataan kiri, ritme section dan jarak §4.3.
 
 Batasan mockup:
 
@@ -633,9 +665,21 @@ Dicatat ke Decision Register hanya setelah Owner menyetujui; sampai saat itu ber
 | Usulan | Status | Catatan |
 |---|---|---|
 | Rumus Premium Design dan tujuh kriteria penilaian (§1, §3) | Proposed | Memperluas PD-18 |
-| Standar motion M0 sampai M3; M2 sebagai target premium bila cocok (§10) | Proposed | Level default tetap OD-10 |
+| Klasifikasi motion M0 sampai M3 (§10) | Proposed | Motion Public dipilih per halaman; level default Core tetap OD-10 |
 | GSAP, ScrollTrigger, Lenis, dan Three.js sebagai kandidat library motion (§17.2) | Proposed | Tidak mengikat OD-03 dan OD-08 |
-| Kebijakan satu skill desain fondasi dan pilihan skill (§17.1) | Proposed | Pilihan skill diputuskan Owner |
-| Identitas visual TITIS sendiri: nila, kapur, kunyit; Bricolage Grotesque dan Newsreader (§4.1) | Proposed | Menggantikan identitas warisan hanya bila Owner setuju |
+| Adopsi skill desain tambahan (§17.1) | Proposed | Pemuatan skill UI proyek mengikuti `AGENTS.md` §7.1 |
+| TITIS Brand Identity: nila, kapur, kunyit, motif titik, Bricolage Grotesque dan Newsreader (§4.1) | Proposed | Penerapan `Deferred` untuk `tts-site`; bukan default klien |
 | Ambang lulus design review (§3.1) | Open | Ditetapkan Owner |
 | Kebijakan pengambilan token dari referensi (§18) | Proposed | Hanya prinsip dan rasio |
+
+### 22.3 Open Questions for Owner
+
+Pertanyaan berikut memerlukan keputusan Owner sesuai tahapnya. Daftar ini tidak menetapkan keputusan baru atau mengubah status dalam `PRD.md` §14.
+
+- **Token dan brand Ruang Teduh:** apakah pemetaan peran dan nilai di §5.2 disetujui sebagai fondasi bersama? Nilai token, copy, aset yang boleh dipakai, dan URL WhatsApp resmi mana yang disetujui untuk Ruang Teduh?
+- **Bahasa, tema, dan URL:** apakah Public memerlukan EN/ID atau tema kedua? Jika relevan, apa bahasa default, prefix locale, dan slug final? Nama dan jumlah lima halaman sudah dikonfirmasi.
+- **Motion per halaman:** halaman mana yang membutuhkan scroll animation, apa tujuan efeknya, dan bagaimana penerimaannya diuji? Jawab di spesifikasi masing-masing halaman; keputusan ini tidak menetapkan default motion Core (OD-10).
+- **Penerimaan desain:** apa ambang lulus design review, target aksesibilitas yang disahkan, matriks viewport (OD-11), serta profil, pengulangan, dan budget pengujian performa (OD-09)? Target **PageSpeed ≥90** tetap berlaku; protokol ukurnya belum final.
+- **Keputusan tahap berikutnya:** OD-08 tetap terbuka untuk rendering dan batas Server/Client. Dashboard menunggu otorisasi dan spesifikasi tersendiri, termasuk keputusan terkait OD-02 dan OD-14. Struktur halaman `tts-site` belum diputuskan dan dibahas pada tahapnya.
+
+Pertanyaan tersebut tidak menghalangi persetujuan atas **redaksi patch**; masing-masing tetap harus dijawab sebelum dijadikan dasar implementasi pada tahap terkait.
