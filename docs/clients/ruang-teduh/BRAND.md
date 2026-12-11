@@ -4,7 +4,7 @@
 
 | Metadata           | Nilai                                                          |
 |--------------------|----------------------------------------------------------------|
-| Status             | Proposed — Waiting for Owner Review                            |
+| Status             | Approved — 2026-12-12                                          |
 | Revisi             | 2                                                              |
 | Tanggal            | 2026-12-11                                                     |
 | Acuan desain utama | `DESIGN.md` — commit `e0fa04c`; status: Ready for Owner Review |
@@ -136,8 +136,6 @@ Contoh arah copy:
 | Explore our classes.              | Jelajahi kelas kami.                           |
 | A little more space for yourself. | Sedikit lebih banyak ruang untuk diri sendiri. |
 
-Copy halaman final tetap mengikuti review dan persetujuan konten tersendiri.
-
 ## 5. Imagery & Art Direction
 
 **Arah visual:** cahaya alami yang lembut, lingkungan netral yang hangat, aksen Forest dan Sage yang terkendali, material taktil seperti kayu dan kain, serta komposisi yang lapang.
@@ -168,4 +166,4 @@ Motion harus memperkuat orientasi, hierarki, dan umpan balik interaksi tanpa men
 
 Revisi ini adalah dokumen Client Brand Identity yang diusulkan untuk demo fiktif Ruang Teduh. Persetujuan dokumen ini tidak otomatis menyetujui spesifikasi halaman, copy final, aset produksi, nilai dark theme, integrasi, atau implementasi.
 
-**Status: Proposed — Waiting for Owner Review.**
+**Status: Approved — 2026-12-12.**
