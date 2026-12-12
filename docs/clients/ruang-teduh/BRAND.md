@@ -164,6 +164,6 @@ Motion harus memperkuat orientasi, hierarki, dan umpan balik interaksi tanpa men
 
 **Batas persetujuan**
 
-Revisi ini adalah dokumen Client Brand Identity yang diusulkan untuk demo fiktif Ruang Teduh. Persetujuan dokumen ini tidak otomatis menyetujui spesifikasi halaman, copy final, aset produksi, nilai dark theme, integrasi, atau implementasi.
+Dokumen ini adalah Client Brand Identity untuk demo fiktif Ruang Teduh. Persetujuan dokumen ini tidak otomatis menyetujui spesifikasi halaman, copy final, aset produksi, nilai dark theme, integrasi, atau implementasi.
 
 **Status: Approved — 2026-12-12.**
