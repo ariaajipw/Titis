@@ -1,0 +1,99 @@
+export type Locale = "en" | "id";
+
+export const pages = [
+  { slug: "", en: "Home", id: "Beranda" },
+  { slug: "classes", en: "Classes", id: "Kelas" },
+  { slug: "about", en: "About", id: "Tentang" },
+  { slug: "how-to-join", en: "How to Join", id: "Cara Bergabung" },
+  { slug: "contact", en: "Contact", id: "Kontak" },
+] as const;
+
+export type PageSlug = (typeof pages)[number]["slug"];
+
+export function publicPath(locale: Locale, slug: PageSlug = "") {
+  const base = locale === "en" ? "/ruang-teduh" : "/id/ruang-teduh";
+  return slug ? `${base}/${slug}` : base;
+}
+
+export const copy = {
+  en: {
+    skip: "Skip to main content",
+    navigation: "Primary navigation",
+    footerNavigation: "Footer navigation",
+    language: "Language",
+    menu: "Menu",
+    theme: "Dark mode",
+    footer: "A fictional yoga and wellness studio concept.",
+    provisional: "Provisional page",
+    placeholder: "This page is part of a fictional studio concept. Classes, bookings, and visits are not available.",
+    contactUnavailable: "Contact details and channels are unavailable.",
+    hero: {
+      title: "Ruang Teduh — A yoga & wellness studio concept",
+      description: "Ruang Teduh is a fictional yoga and wellness studio concept exploring a calm, warm, editorial space.",
+      eyebrow: "Yoga & wellness studio concept",
+      heading: "Find your space to slow down.",
+      lead: "Ruang Teduh is a fictional studio concept shaped by soft light, warm materials, and a quieter pace. Explore the ideas behind the space and the kinds of practice it imagines.",
+      cta: "View classes",
+      note: "An illustrative concept, not an operating studio.",
+      alt: "Illustrative studio interior with soft window light, a yoga mat, a cushion, and a plant.",
+      caption: "Illustrative interior study",
+    },
+    classes: {
+      heading: "Ways to move.",
+      description: "A small, illustrative set of class concepts. Each one is an idea for the studio, not a live offer.",
+      items: [
+        { title: "Hatha Yoga", description: "Slow postures and steady breath, with time to find your own pace." },
+        { title: "Vinyasa Yoga", description: "Flowing movement guided by the breath, one transition at a time." },
+        { title: "Yin Yoga", description: "Longer holds and quieter moments, making room to soften." },
+      ],
+    },
+  },
+  id: {
+    skip: "Lewati ke konten utama",
+    navigation: "Navigasi utama",
+    footerNavigation: "Navigasi footer",
+    language: "Bahasa",
+    menu: "Menu",
+    theme: "Tema gelap",
+    footer: "Konsep studio yoga dan wellness fiktif.",
+    provisional: "Halaman sementara",
+    placeholder: "Halaman ini bagian dari konsep studio fiktif. Kelas, pemesanan, dan kunjungan tidak tersedia.",
+    contactUnavailable: "Detail dan kanal kontak tidak tersedia.",
+    hero: {
+      title: "Ruang Teduh — Konsep studio yoga & wellness",
+      description: "Ruang Teduh adalah konsep studio yoga dan wellness fiktif yang mengeksplorasi ruang yang tenang, hangat, dan editorial.",
+      eyebrow: "Konsep studio yoga & wellness",
+      heading: "Temukan ruang untuk memperlambat langkah.",
+      lead: "Ruang Teduh adalah konsep studio fiktif yang dibentuk oleh cahaya lembut, material hangat, dan ritme yang lebih tenang. Jelajahi gagasan di balik ruang ini dan jenis latihan yang dibayangkannya.",
+      cta: "Lihat kelas",
+      note: "Sebuah konsep ilustratif, bukan studio yang beroperasi.",
+      alt: "Ilustrasi interior studio dengan cahaya jendela lembut, matras yoga, bantal, dan tanaman.",
+      caption: "Studi interior ilustratif",
+    },
+    classes: {
+      heading: "Cara untuk bergerak.",
+      description: "Sejumlah kecil konsep kelas ilustratif. Masing-masing adalah gagasan untuk studio ini, bukan penawaran yang berjalan.",
+      items: [
+        { title: "Hatha Yoga", description: "Postur perlahan dan napas yang stabil, dengan waktu untuk menemukan ritme Anda sendiri." },
+        { title: "Vinyasa Yoga", description: "Gerakan mengalir yang mengikuti napas, satu perpindahan demi satu perpindahan." },
+        { title: "Yin Yoga", description: "Tahanan lebih lama dan momen yang lebih tenang, memberi ruang untuk melunak." },
+      ],
+    },
+  },
+};
+
+export function pageTitle(locale: Locale, slug: PageSlug) {
+  return pages.find(page => page.slug === slug)![locale];
+}
+
+export function pageMetadata(locale: Locale, slug: PageSlug = "") {
+  const text = copy[locale];
+  if (slug === "") {
+    return { title: text.hero.title, description: text.hero.description };
+  }
+
+  return {
+    title: `${pageTitle(locale, slug)} — Ruang Teduh`,
+    description: slug === "contact" ? text.contactUnavailable : text.placeholder,
+  };
+}

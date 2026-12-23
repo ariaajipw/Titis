@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative studio interior</title>
+  <desc id="desc">A quiet illustrated yoga studio with soft window light, an arched window, a yoga mat, a cushion, and a plant.</desc>
+  <defs>
+    <linearGradient id="wallLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4F0E6"/>
+      <stop offset="1" stop-color="#E4E8DA"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C5CDB9"/>
+      <stop offset="1" stop-color="#8C9A85"/>
+    </linearGradient>
+    <linearGradient id="windowGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4F0E6"/>
+      <stop offset="1" stop-color="#E4E8DA"/>
+    </linearGradient>
+    <clipPath id="archClip">
+      <path d="M406 574V306c0-97 66-176 148-176s148 79 148 176v268Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#wallLight)"/>
+
+  <!-- window arch -->
+  <path d="M406 574V306c0-97 66-176 148-176s148 79 148 176v268Z" fill="url(#windowGlow)" stroke="#6F8069" stroke-width="5"/>
+  <g clip-path="url(#archClip)">
+    <rect x="406" y="114" width="296" height="460" fill="#F4F0E6"/>
+    <rect x="544" y="114" width="7" height="460" fill="#6F8069" opacity=".65"/>
+    <rect x="406" y="300" width="296" height="7" fill="#6F8069" opacity=".65"/>
+    <path d="M406 574V306c0-97 66-176 148-176s148 79 148 176v268Z" fill="none" stroke="#C5CDB9" stroke-width="14" opacity=".55"/>
+    <path d="M455 565 700 160l46 0-238 405Z" fill="#F4F0E6" opacity=".7"/>
+    <path d="M557 565 760 250l36 0-198 315Z" fill="#E4E8DA" opacity=".65"/>
+  </g>
+  <path d="M386 580h340" stroke="#5C6F58" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- light beams -->
+  <path d="M470 580 806 240v178L665 580Z" fill="#F4F0E6" opacity=".33"/>
+  <path d="M585 580 806 385v96L715 580Z" fill="#F4F0E6" opacity=".26"/>
+
+  <!-- floor -->
+  <rect y="640" width="800" height="360" fill="url(#floor)"/>
+  <path d="M0 642h800" stroke="#5C6F58" stroke-width="4" opacity=".7"/>
+  <path d="M732 642 800 1000" stroke="#6F8069" stroke-width="2" opacity=".45"/>
+  <path d="M84 642 12 1000" stroke="#6F8069" stroke-width="2" opacity=".35"/>
+
+  <!-- rug -->
+  <path d="M70 842c118-42 478-49 644-2l42 118c-179 43-523 40-686 2Z" fill="#E4E8DA" opacity=".85"/>
+  <path d="M126 862c124-30 430-35 576-4" fill="none" stroke="#8C9A85" stroke-width="3" opacity=".7"/>
+  <path d="M110 906c136-28 453-31 610-2" fill="none" stroke="#8C9A85" stroke-width="3" opacity=".45"/>
+
+  <!-- yoga mat -->
+  <path d="M252 818c40-22 352-25 432-3l-34 78c-95 20-316 17-414-2Z" fill="#1D3328"/>
+  <path d="M282 824c51-15 310-18 376-3l-22 49c-88 14-269 12-334-2Z" fill="#435446" opacity=".65"/>
+
+  <!-- cushion / pouf -->
+  <ellipse cx="663" cy="782" rx="90" ry="74" fill="#C5CDB9" stroke="#5C6F58" stroke-width="4"/>
+  <path d="M593 768c38-26 101-30 141-8" fill="none" stroke="#6F8069" stroke-width="4" stroke-linecap="round"/>
+  <path d="M617 811c29 15 63 15 90-2" fill="none" stroke="#6F8069" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- plant -->
+  <path d="M116 814c10-64 26-118 54-168" fill="none" stroke="#435446" stroke-width="7" stroke-linecap="round"/>
+  <path d="M140 746c-47-9-69-42-69-72 43 2 74 27 86 63Z" fill="#435446"/>
+  <path d="M158 686c14-50 50-75 89-77-6 45-35 76-84 91Z" fill="#1D3328"/>
+  <path d="M131 785c-48 2-79-22-92-53 42-7 78 12 100 45Z" fill="#C5CDB9"/>
+  <path d="M164 658c-3-33 11-60 38-80 12 33 1 63-29 89Z" fill="#5C6F58"/>
+  <path d="M104 781h105l-15 104c-2 12-13 20-25 20h-25c-12 0-23-8-25-20Z" fill="#1D3328"/>
+  <path d="M118 795h77" stroke="#8C9A85" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+
+  <!-- low side table / bench -->
+  <path d="M422 730h124l26 106h-34l-18-72h-72l-18 72h-34Z" fill="#5C6F58"/>
+  <path d="M432 730h104" stroke="#E4E8DA" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+
+  <!-- soft foreground shadow -->
+  <ellipse cx="430" cy="950" rx="336" ry="34" fill="#1D3328" opacity=".13"/>
+</svg>
