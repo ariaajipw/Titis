@@ -28,6 +28,7 @@
     "eslint": "^9.22.0",
     "eslint-config-next": "16.5.1",
     "postcss": "^8.4.0",
+    "supabase": "^3.8.0",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.0",
     "vitest": "^2.1.0"
