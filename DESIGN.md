@@ -284,7 +284,7 @@ Halaman: beranda, tentang, layanan atau produk (katalog informasi, tanpa commerc
 
 **CTA WhatsApp.** Setiap CTA WhatsApp membuka langsung kanal WhatsApp resmi studio. Tidak ada formulir sebelum membuka WhatsApp yang meminta nama, nomor telepon, pilihan kelas, atau data pengunjung lainnya. Public tidak melakukan booking, mengumpulkan atau memproses data pengunjung, maupun menjalankan simulasi operasional. Tautan langsung ini tidak memberi izin untuk integrasi WhatsApp.
 
-**Batas pra-G2.** Lingkup lengkap mengikuti PD-26 (`PRD.md` §14; `AGENTS.md` §3.1). Public terbatas pada UI presentasional dengan konten statis dan interaksi lokal, tanpa data fetching, state global, backend, database, autentikasi, integrasi layanan eksternal, deployment, atau fitur operasional. Kontak awal hanya berupa tautan email atau WhatsApp tanpa pemrosesan di server. Hasil pra-G2 bersifat provisional dan ditinjau di G2/P2-02. OD-08, strategi rendering per halaman, dan batas Server/Client tidak ditetapkan di sini.
+**Batas pra-G2.** Lingkup lengkap mengikuti PD-26 (`PRD.md` §14; `AGENTS.md` §3.1). Public terbatas pada UI presentasional dengan konten statis dan interaksi lokal, tanpa data fetching, state global, backend, database, autentikasi, integrasi layanan eksternal, deployment, atau fitur operasional. Kontak awal hanya berupa tautan email atau WhatsApp tanpa pemrosesan di server. Hasil pra-G2 bersifat provisional dan ditinjau di G2/P2-02. PD-27 mengatur Functional Demo Environment lokal secara terpisah dan tidak menambah fitur Public. Rendering per halaman dan batas Server/Client belum final (OD-08).
 
 ### 6.2 Aturan konten dan hero
 
@@ -510,7 +510,7 @@ Kesiapan AI Search di sini berarti konten yang jelas, terstruktur, dan dapat dia
 
 ## 17. Skill, Library, dan Framework Desain
 
-Frontend mengikuti PD-24: Next.js App Router, React, TypeScript, Tailwind CSS v4, dan custom TITIS Design System. shadcn/ui dan pustaka motion dipakai selektif. Detail stack di luar PD-24 (OD-03) dan pendekatan rendering (OD-08) tetap `Open`. Menambah library atau skill baru membutuhkan persetujuan Owner.
+Frontend mengikuti PD-24: Next.js App Router, React, TypeScript, Tailwind CSS v4, dan custom TITIS Design System. shadcn/ui dan pustaka motion dipakai selektif. Detail stack di luar PD-24 (OD-03) tetap `Open`; rendering (OD-08) `Deferred`. Menambah library atau skill baru membutuhkan persetujuan Owner.
 
 ### 17.1 Skill AI agent
 
@@ -542,7 +542,7 @@ Integrasi Lenis dengan ScrollTrigger didukung oleh dokumentasi Lenis. Integrasi 
 
 | Area | Status |
 |---|---|
-| Framework web | Next.js App Router (`Approved`, PD-24); rendering per halaman tetap `Open` (OD-08). Token tetap memakai variabel CSS. |
+| Framework web | Next.js App Router (`Approved`, PD-24); rendering per halaman `Deferred` (OD-08). Token tetap memakai variabel CSS. |
 | Alat audit aksesibilitas dan performa otomatis | Kandidat; hasil otomatis tidak menjadi satu-satunya bukti (§12) |
 | Pengujian visual dan interaksi dengan browser otomatis (mis. Playwright) | Kandidat untuk memverifikasi mockup dan implementasi |
 
@@ -680,6 +680,6 @@ Pertanyaan berikut memerlukan keputusan Owner sesuai tahapnya. Daftar ini tidak 
 - **Bahasa, tema, dan URL:** apakah Public memerlukan EN/ID atau tema kedua? Jika relevan, apa bahasa default, prefix locale, dan slug final? Nama dan jumlah lima halaman sudah dikonfirmasi.
 - **Motion per halaman:** halaman mana yang membutuhkan scroll animation, apa tujuan efeknya, dan bagaimana penerimaannya diuji? Jawab di spesifikasi masing-masing halaman; keputusan ini tidak menetapkan default motion Core (OD-10).
 - **Penerimaan desain:** apa ambang lulus design review, target aksesibilitas yang disahkan, matriks viewport (OD-11), serta profil, pengulangan, dan budget pengujian performa (OD-09)? Target **PageSpeed ≥90** tetap berlaku; protokol ukurnya belum final.
-- **Keputusan tahap berikutnya:** OD-08 tetap terbuka untuk rendering dan batas Server/Client. Dashboard menunggu otorisasi dan spesifikasi tersendiri, termasuk keputusan terkait OD-02 dan OD-14. Struktur halaman `tts-site` belum diputuskan dan dibahas pada tahapnya.
+- **Keputusan tahap berikutnya:** OD-08 `Deferred` untuk rendering dan batas Server/Client. Class Booking dipilih (OD-02); dashboard menunggu otorisasi dan spesifikasi akses (OD-14 `Deferred`). Struktur halaman `tts-site` belum diputuskan dan dibahas pada tahapnya.
 
 Pertanyaan tersebut tidak menghalangi persetujuan atas **redaksi patch**; masing-masing tetap harus dijawab sebelum dijadikan dasar implementasi pada tahap terkait.

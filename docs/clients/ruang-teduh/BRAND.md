@@ -4,9 +4,9 @@
 
 | Metadata           | Nilai                                                          |
 |--------------------|----------------------------------------------------------------|
-| Status             | Approved — 2026-12-12                                          |
-| Revisi             | 2                                                              |
-| Tanggal            | 2026-12-11                                                     |
+| Status             | Approved — 2026-12-12; disesuaikan 2026-12-22 (keputusan Owner: label DEMO dihapus) |
+| Revisi             | 2 — pembaruan 2026-12-22                                       |
+| Tanggal            | 2026-12-11 (diperbarui 2026-12-22)                             |
 | Acuan desain utama | `DESIGN.md` — commit `e0fa04c`; status: Ready for Owner Review |
 | Tipe merek         | Konsep yoga dan wellness fiktif                                |
 
@@ -16,10 +16,10 @@ Ruang Teduh adalah konsep studio yoga dan wellness fiktif yang dibuat untuk mend
 
 **Karakter merek:** tenang, hangat, membumi, ramah, dan inklusif.
 
-Website publik wajib menandai dirinya sebagai demo. Tampilkan label `DEMO` yang kecil, tidak dominan, tetapi tetap terbaca pada setiap halaman publik. Jangan menampilkan konsep ini sebagai studio yang benar-benar beroperasi atau sebagai studi kasus klien nyata.
+Website publik tidak menampilkan label `DEMO` pada halaman publik (keputusan Owner, 22 Desember 2026). Konsep ini tetap tidak boleh ditampilkan sebagai studio yang benar-benar beroperasi atau sebagai studi kasus klien nyata; konten harus jujur sebagai konsep fiktif.
 
 **Batas konten:**
-- Jangan menampilkan profil instruktur, testimoni, kredensial, afiliasi, atau dukungan personal yang dikarang, termasuk contoh fiktif berlabel DEMO.
+- Jangan menampilkan profil instruktur, testimoni, kredensial, afiliasi, atau dukungan personal yang dikarang, termasuk contoh fiktif.
 - Jangan mengarang alamat bisnis, detail kontak, klaim operasional, atau ketersediaan.
 - Contoh jadwal kelas dan harga diperbolehkan selama ditandai jelas sebagai contoh simulasi. Nilai tersebut tidak boleh menyiratkan ketersediaan, transaksi, atau layanan yang benar-benar beroperasi.
 - Setiap informasi bisnis simulasi lainnya wajib ditandai secara eksplisit sebagai ilustrasi.
@@ -27,7 +27,7 @@ Website publik wajib menandai dirinya sebagai demo. Tampilkan label `DEMO` yang 
 
 **WhatsApp:** CTA WhatsApp tidak boleh muncul sebagai tombol aktif atau dapat diklik pada demo fiktif ini. Untuk demo, CTA boleh dihilangkan, ditampilkan sebagai elemen antarmuka terencana yang terlihat nonaktif dan tidak dapat diklik, atau diganti dengan keterangan jelas bahwa kanal tersebut belum tersedia. Jangan mengarang nomor telepon, tujuan, atau detail kontak nyata. Untuk klien nyata, CTA aktif wajib menautkan langsung ke kanal WhatsApp resmi yang diotorisasi, tanpa formulir perantara atau alur intake.
 
-Demo tetap presentasional sesuai PD-26. Demo tidak mencakup booking, pembayaran, pengumpulan data pengunjung, autentikasi, layanan backend, operasi database, integrasi eksternal, atau otomasi operasional.
+Public Ruang Teduh tetap presentasional sesuai PD-26 dan tidak mencakup booking, pembayaran, pengumpulan data pengunjung, autentikasi, layanan backend, operasi database, integrasi eksternal, atau otomasi operasional. Functional Demo Environment lokal mengikuti lingkup terpisah PD-27 (`PRD.md` §14).
 
 ## 2. Palet Warna & Pemetaan Semantik
 

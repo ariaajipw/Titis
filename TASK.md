@@ -6,7 +6,7 @@
 |---|---|
 | Dokumen | Execution Roadmap — urutan eksekusi, gate, dan status task |
 | Status dokumen | **Ready for Owner Review** — revisi konsolidasi DOC-03, perbaikan pasca-verifikasi DOC-04, amendment protokol P0-01 (D1–D8), dokumentasi Keputusan Owner G17/G19, pencatatan acceptance Owner P0-01, **Documentation Repair Phase 1 (OD-07/D4-D14, BD-02, revision metadata)**, dan **rekonsiliasi dokumentasi P0-05 (indeks, acceptance draft, koreksi backup, K-09)**, serta **pencatatan PD-26 (izin terbatas frontend publik)**; Phase 0–2 terperinci; Phase 3–6 berupa placeholder; bukan Approved |
-| Revisi | 25 — 2026-12-10 |
+| Revisi | 26 — 2026-12-23 |
 | Owner | Aria |
 | Sumber | `PRD.md` (keputusan dan status), `ARCHITECTURE.md`, `DESIGN.md`, `AGENTS.md` |
 
@@ -44,7 +44,7 @@ Tiga hal dibedakan agar tidak menimbulkan kesan keliru:
 |---|---|---|
 | Penyusunan dan review dokumentasi | **Documentation Consolidation Complete; DOC-04 organization/repair complete** — `PRD.md` Revisi 5 `Approved` sebagai baseline charter; **DOC-03 diterima Owner**; organisasi dokumentasi DOC-04 dan perbaikan pasca-verifikasi selesai; semua enam dokumen `Ready for Owner Review`; **penerimaan Owner atas DOC-04 belum tercatat** | DOC-01, DOC-02, DOC-03, DOC-04 (§4) |
 | Market Validation | **Not Started** (belum ada wawancara atau observasi) | Persiapan P0-01–P0-04 dan P0-04-REVIEW `Done`; P0-05–P0-07 `Not Started`; **OD-07 `Approved`** (Owner Decision 13 November 2026; klarifikasi 21 November 2026); **BD-01 CLOSED/RESOLVED**; **BD-02 CLOSED/RESOLVED**; P0-05 hanya menunggu operational readiness dan tetap `Not Started` |
-| Product Implementation | **Not Started** | Dimulai paling cepat setelah G2, dengan **pengecualian terbatas PD-26** untuk frontend publik; batas dan lingkup sepenuhnya di `PRD.md` §14 |
+| Product Implementation | **Not Started** | Dimulai paling cepat setelah G2, dengan pengecualian terbatas PD-26 untuk frontend Public. PD-27 mengatur jalur pembelajaran Class Booking lokal secara terpisah (`PRD.md` §14). |
 
 Status Phase 0 berubah menjadi `In Progress` **hanya** ketika ada task `P0-xx` yang berstatus `In Progress`. Review dokumen tidak mengubahnya. `README.md` merujuk tabel ini dan tidak menetapkan status sendiri. Persetujuan PD-15/PD-16 dan penyelesaian DOC-01 **tidak** berarti Phase 0 sudah dimulai atau G0 sudah dilalui.
 
@@ -66,10 +66,10 @@ Gate `G{n}` berada di akhir Phase n (PD-15). Tiga jenis kesiapan dibedakan: **Pr
 
 ### 3.2 Ringkasan
 
-| Gate | Akhir fase | Fokus | Keputusan `Open` yang wajib sudah diselesaikan |
+| Gate | Akhir fase | Fokus | Keputusan atau prasyarat yang wajib dituntaskan |
 |---|---|---|---|
 | G0 | Phase 0 | Validation Review | — (OD-07 `Approved`; ambangnya diterapkan pada P0-05–P0-07) |
-| G1 | Phase 1 | Product Selection Readiness | OD-01, OD-02 |
+| G1 | Phase 1 | Product Selection Readiness | OD-01; spesifikasi workflow untuk Class Booking (OD-02) masih diperlukan |
 | G2 | Phase 2 | Technical Readiness | OD-03, OD-08, OD-09, OD-14; OD-10 dan OD-11 diputuskan atau ditunda eksplisit; OD-12 bila pembayaran dalam scope |
 | G3 | Phase 3 | Core Acceptance | OD-04 (pola); OD-13 bila WhatsApp dalam scope |
 | G4 | Phase 4 | Module Acceptance + Client Deployment Readiness | OD-05, OD-06; isolasi data dibuktikan |
@@ -236,7 +236,7 @@ Aturan: jangan memilih segmen karena modulnya menarik dibuat; jangan memilih mod
 | ID | Task | Menutup | Dependensi | Wajib selesai sebelum | Status |
 |---|---|---|---|---|---|
 | P1-01 | Putuskan segmen bisnis pertama | OD-01 | G0 (Proceed) | G1 | Not Started |
-| P1-02 | Putuskan modul pertama dari kandidat `PRD.md` §6.2 (hanya satu) dan tulis spesifikasi One Core Operational Workflow (delapan aspek; mencakup sisi pelanggan, dashboard owner, data, dan notifikasi) | OD-02 | P1-01 | G1 | Not Started |
+| P1-02 | Dokumentasikan pemilihan Class Booking (OD-02) dan lengkapi spesifikasi One Core Operational Workflow (delapan aspek; mencakup sisi pelanggan, dashboard owner, data, dan notifikasi) | — | P1-01 | G1 | Not Started |
 | P1-03 | Evaluasi tech stack yang masih `Open` (backend, database, authentication, testing, hosting) dan pendekatan rendering memakai kriteria `ARCHITECTURE.md` §11. Frontend baseline PD-24 tidak dievaluasi ulang tanpa keputusan Owner | OD-03, OD-08 | P1-02 | G2 | Not Started |
 | P1-04 | Putuskan pola isolasi data dan model deployment (kriteria `ARCHITECTURE.md` §8.3) | OD-04 | P1-02 | G3 (pola); G4 (pembuktian) | Not Started |
 | P1-05 | Putuskan lisensi dan kepemilikan per jenis aset (`PRD.md` §11) | OD-05 | DOC-01 | G4, dan sebelum repository dipublikasikan | Not Started |
@@ -788,7 +788,7 @@ Gunakan template §10.1.11 di bawah ini (log lengkap = Kelas 2; extract Kelas 3 
 | **P0-01 acceptance** (persetujuan eksplisit atas protokol §10.1 yang telah diamandemen) | **RECORDED** — 12 November 2026, Owner menyatakan: "Setuju. Saya menyetujui protokol P0-01 pada TASK.md §10.1 untuk digunakan dalam pelaksanaan validasi P0-05."; **BD-01 CLOSED/RESOLVED** | **P0-05 (wawancara pertama)** | Acceptance sudah dicatat dan tidak lagi menjadi blocker. Persetujuan Owner ini terpisah dari verifikasi independen. |
 | **OD-07: Ambang kelulusan validasi** (jumlah minimum bukti dan tingkat bukti; tidak ada skor tunggal) | **Approved** — Owner Decision 13 November 2026; klarifikasi 21 November 2026 | **P0-05 (wawancara pertama)** | Ambang tersedia dan wajib diterapkan. Tidak ada blocker OD-07/BD-02. |
 | OD-01: Segmen bisnis pertama | Open | G1 | P0-03 (daftar kandidat segmen) bisa disiapkan, tapi pemilihan final menunggu G0. |
-| OD-02: Operational Module pertama | Open | G1 | Sama di atas. |
+| OD-02: Operational Module pertama | Approved — Class Booking | G1 | Pemilihan sudah dikonfirmasi; spesifikasi dan prasyarat G1 tetap berlaku. |
 
 > **Catatan:** Protokol ini sudah siap dipakai: (a) acceptance Owner atas P0-01 tercatat 12 November 2026 dan (b) OD-07 `Approved` 13 November 2026 (klarifikasi 21 November 2026). P0-05 tetap `Not Started` sampai operational readiness terpenuhi. Penerapan amendment D1–D8 (Revisi 13) **bukan** acceptance. P0-02 dan P0-03 sudah selesai dan tidak menggantikan acceptance P0-01.
 
@@ -1225,6 +1225,7 @@ Rubrik ini dirancang **kompatibel penuh** dengan template Validation Evidence Lo
 | 23 | 2026-12-06 | **Persetujuan SECURITY.md v0.2 dan task P1-09**: Owner menyetujui `docs/SECURITY.md` v0.2 (status `Approved`; versi tetap 0.2); menambahkan P1-09 Telaah Regulasi Perlindungan Data Pribadi (Not Started; sebelum G4 dan sebelum pemrosesan data klien sungguhan); mencatat tindak lanjut evaluasi status `FAIL` pada §4. Tidak mengubah PD-17, keputusan `Open`, P0-05, P1-08, atau gate G0–G4. |
 | 24 | 2026-12-06 | **Pencatatan PD-25 (arah platform)**: Owner memilih Supabase dan Cloudflare sebagai platform TITIS (PD-25 Approved); komponen Supabase, produk Cloudflare, jalur akses database, rendering (OD-08), backend, authentication, testing, isolasi data (OD-04), dan model deployment tetap mengikuti OD-03/OD-04. Menambahkan DOC-05 (pencatatan PD-25 dan penyelarasan dokumen; selesai) dan DOC-06 (penyelarasan docs/SECURITY.md; Not Started). Tidak mengubah status OD-03/OD-04 atau gate. |
 | 25 | 2026-12-10 | **Pencatatan PD-26 (izin terbatas frontend publik)**: menambahkan pengecualian terbatas pada §2 yang merujuk `PRD.md` §14; status `Product Implementation` tetap `Not Started`, izin tidak berarti pekerjaan sudah dimulai, Phase 3 tidak dimulai, dan G2 tidak digantikan atau dilewati. Tidak mengubah G0, G2, status Phase 0/P0-05, dependensi Phase 3, maupun gate lainnya. |
+| 26 | 2026-12-23 | Merujuk OD-02 dan PD-27; pemilihan modul tidak menyelesaikan task atau gate. |
 
 > **Catatan riwayat:** path `docs/...` pada entri 8–10 mencerminkan lokasi final setelah DOC-04 (Revisi 11); pada saat entri tersebut dibuat, file masih berada di root. Isi dan tanggal entri tidak diubah.
 

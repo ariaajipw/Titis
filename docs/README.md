@@ -107,6 +107,12 @@ Draft persiapan operasional untuk P0-05. **Status: draft — bukan izin fieldwor
 
 > **Peringatan:** isi `docs/legacy-reference/` adalah arsip historis. Dokumen di sana tidak menggantikan `PRD.md` §14, tidak mengubah status keputusan, dan bukan hasil audit P1-07.
 
+### Ruang Teduh (`docs/clients/ruang-teduh/`)
+
+| File | Status | Jenis |
+|---|---|---|
+| [`HOME-SPEC.md`](clients/ruang-teduh/HOME-SPEC.md) | Draft — Owner Review | Spesifikasi Beranda Public Ruang Teduh |
+
 ### Security (`docs/`)
 
 | File | Task/Keputusan | Status | Jenis |

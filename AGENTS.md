@@ -119,7 +119,7 @@ PD-26 (`PRD.md` §14) mengizinkan pekerjaan frontend publik dalam batas yang dit
 
 - Pengecualian ini **hanya** menyangkut syarat G2 bagi pekerjaan yang secara eksplisit termasuk lingkup PD-26. Izin ini **tidak** mengubah status Product Implementation, **tidak** memulai Phase 3, dan **bukan** pernyataan bahwa G2 telah `Lolos`. Phase 3 dan implementasi produk di luar lingkup PD-26 tetap wajib memenuhi G2. Semua dependensi dan prasyarat selain syarat G2 yang dikecualikan untuk pekerjaan PD-26 tetap wajib dipenuhi.
 - Output design system dan komponen presentasional pra-G2 bersifat **provisional** dan wajib ditinjau ulang pada G2/P2-02.
-- Selama OD-08 masih `Open`, jangan menetapkan strategi rendering per halaman atau arsitektur final, termasuk batas Server/Client.
+- Selama OD-08 belum final (`Open` atau `Deferred`), jangan menetapkan strategi rendering per halaman atau arsitektur final, termasuk batas Server/Client.
 - Komponen pra-G2 tetap presentasional: tanpa data fetching dan tanpa state global; interaktivitas diisolasi dalam komponen kecil.
 - Keputusan desain yang masih `Open` atau `Proposed` tidak boleh diperlakukan sebagai `Approved`.
 - Jika scope pekerjaan tidak jelas apakah termasuk PD-26, **berhenti dan minta klarifikasi Owner** sebelum mengerjakan.
@@ -146,7 +146,7 @@ Persetujuan sebuah dokumen tidak otomatis menyetujui seluruh keputusan di dalamn
 Agent **tidak boleh**:
 
 1. Menganggap kandidat modul sebagai modul yang sudah dipilih.
-2. Menentukan atau mengubah tech stack di luar keputusan yang sudah disetujui (frontend baseline PD-24; OD-03/OD-08 untuk bagian yang masih `Open`), pendekatan rendering, database, atau hosting, dan tidak menambah dependency besar atau layanan pihak ketiga (termasuk memilih atau mendaftarkan akun provider headless CMS) tanpa persetujuan Owner.
+2. Menentukan atau mengubah tech stack di luar keputusan yang sudah disetujui (frontend baseline PD-24; OD-03 `Open` dan OD-08 `Deferred`), pendekatan rendering, database, atau hosting, dan tidak menambah dependency besar atau layanan pihak ketiga (termasuk memilih atau mendaftarkan akun provider headless CMS) tanpa persetujuan Owner.
 3. Membangun plugin architecture, module registry dinamis, plugin loader, universal permission engine, theme engine dinamis, atau abstraksi multi-tenant tanpa kebutuhan yang disetujui.
 4. Menulis spesifikasi atau implementasi detail Ticketing, Booking, Reservation, Ordering, Rental, atau Service Request sebelum modul pertama dipilih, atau mengerjakan lebih dari satu kandidat sekaligus.
 5. Menambahkan POS, inventory, HR atau manajemen karyawan, akuntansi, ERP, CRM lengkap, atau sistem internal perusahaan lainnya tanpa keputusan eksplisit Owner (PD-23).

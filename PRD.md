@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Dokumen | Product Requirements Document (tingkat *Product Charter*) |
-| Status dokumen | **Approved (Revisi 5 sebagai baseline charter)** — Revisi 8 menyelaraskan status OD-07, D4/D14, dan riwayat P0-01; Revisi 9 mencatat PD-26; **Ready for Owner Review** untuk revisi penyelarasan |
-| Revisi | 9 — 2026-12-10 |
+| Status dokumen | **Approved (Revisi 5 sebagai baseline charter)** — Revisi 8 menyelaraskan status OD-07, D4/D14, dan riwayat P0-01; Revisi 9 mencatat PD-26; Revisi 10 mencatat OD-02 dan PD-27; **Ready for Owner Review** untuk revisi penyelarasan |
+| Revisi | 10 — 2026-12-23 |
 | Owner | Aria — otoritas final atas keputusan produk, scope, desain, dan konflik |
 | Menggantikan | Konsep lama: company profile + CMS + booking + POS + laporan keuangan sekaligus |
 | Dokumen turunan | `ARCHITECTURE.md` → `DESIGN.md` → `TASK.md`; aturan agent di `AGENTS.md`; ringkasan di `README.md` |
@@ -36,6 +36,8 @@ Sebuah dokumen boleh berstatus `Draft` atau `Ready for Owner Review` sambil memu
 | `Approved` | Sudah diputuskan Owner | Boleh dijadikan dasar pekerjaan |
 | `Proposed` | Rekomendasi, belum disetujui Owner | Boleh didiskusikan; **jangan** diperlakukan sebagai keputusan final |
 | `Open` | Belum ada keputusan | Jangan diisi atau diasumsikan; ajukan sebagai pertanyaan |
+| `Provisional` | Arah sementara dalam lingkup eksplisit Owner | Tidak menetapkan keputusan final |
+| `Deferred` | Keputusan final ditunda | Arah awal tidak menutup keputusan atau gate |
 | `Superseded` | Keputusan lama yang tidak berlaku | Jangan dipakai; simpan hanya sebagai riwayat |
 
 Hanya Owner yang dapat mengubah status keputusan. Daftar lengkap ada di **§14 Decision Register**, yang menjadi satu-satunya sumber status keputusan untuk seluruh dokumen.
@@ -305,12 +307,12 @@ Seluruh subfitur ini dapat dianggap satu modul **hanya jika** memang dibutuhkan 
 
 ### 6.2 Katalog kandidat (bukan modul yang tersedia)
 
-Kandidat berikut adalah **bentuk interaksi antara perusahaan dan pelanggan** yang dapat menjadi satu solusi operasional. Semuanya masih kandidat: **tidak ada yang ditetapkan sebelum divalidasi** (Phase 0), dan tidak semuanya dikerjakan.
+Kandidat berikut adalah **bentuk interaksi antara perusahaan dan pelanggan** yang dapat menjadi satu solusi operasional. Hanya Class Booking yang dipilih (OD-02); pemilihan ini tidak menyatakan validasi pasar selesai.
 
 | Kandidat | Bentuk interaksi | Status |
 |---|---|---|
 | Ticketing | Pelanggan mendaftar atau membeli tiket acara atau layanan; owner mengelola tiket dan kehadiran. Pembayaran online dan QR check-in menambah kompleksitas (OD-12) | Kandidat — belum dipilih |
-| Booking | Pelanggan memilih jadwal atau layanan (mis. kelas, appointment, fasilitas); owner mengelola jadwal dan pendaftar | Kandidat — belum dipilih |
+| Booking | Pelanggan memilih jadwal atau layanan (mis. kelas, appointment, fasilitas); owner mengelola jadwal dan pendaftar | Class Booking dipilih (OD-02); varian lain tidak dipilih |
 | Reservation | Pelanggan memesan tempat atau kapasitas pada waktu tertentu (mis. meja, ruang); owner mengelola ketersediaan | Kandidat — belum dipilih |
 | Ordering | Pelanggan memesan produk atau layanan untuk diproses perusahaan; bukan toko online penuh (lihat §7) | Kandidat — belum dipilih |
 | Rental | Pelanggan menyewa aset, ruang, atau peralatan untuk periode tertentu; owner mengelola ketersediaan dan pesanan | Kandidat — belum dipilih |
@@ -318,7 +320,7 @@ Kandidat berikut adalah **bentuk interaksi antara perusahaan dan pelanggan** yan
 
 Booking dan Reservation dapat tumpang tindih; batas keduanya ditentukan setelah validasi menunjukkan kebutuhan nyata.
 
-**Segmen pertama (OD-01) dan modul pertama (OD-02) masih `Open`.** Jangan menulis spesifikasi detail untuk kandidat yang belum dipilih.
+**Segmen pertama (OD-01) tetap `Open`.** Class Booking adalah modul pertama (OD-02). Jangan menulis spesifikasi detail untuk kandidat yang belum dipilih.
 
 ### 6.3 Batas laporan dan sistem internal (Approved — PD-23; Proposed — PD-13)
 
@@ -634,12 +636,14 @@ Sumber tunggal status keputusan. Dokumen lain hanya merujuk ID.
 | PD-24 | Frontend baseline (disetujui Owner 9 November 2026): Next.js App Router sebagai framework frontend, React, TypeScript, Tailwind CSS v4, custom TITIS Design System; shadcn/ui, GSAP, Lenis, dan Three.js opsional/selektif. PD-24 tidak menetapkan pendekatan rendering per halaman (OD-08), hosting/runtime, backend, database, authentication, atau testing; versi package belum dikunci |
 | PD-25 | Arah platform (disetujui Owner 6 Desember 2026): Supabase dan Cloudflare dipilih sebagai platform TITIS. PD-25 tidak menetapkan komponen Supabase yang dipakai (PostgreSQL, Auth, Storage), jalur akses database, produk Cloudflare (DNS/CDN/WAF, Workers, atau Pages), pendekatan rendering (OD-08), backend, authentication, testing, isolasi data (OD-04), maupun model deployment per klien; semuanya tetap mengikuti OD-03 dan OD-04 |
 | PD-26 | **Izin terbatas implementasi frontend publik** (disetujui Owner 10 Desember 2026; dasar: keputusan Owner 8 Desember 2026 untuk menyelesaikan produk lebih dulu sebelum menawarkannya ke klien): pembangunan frontend publik TITIS (Home, Services, How it works, About, Contact) di atas baseline PD-24 diizinkan tanpa menunggu G2, terbatas pada design system, token, komponen UI/presentasional, halaman publik, konten statis, responsivitas, animasi, aksesibilitas, frontend tests, serta skill dan instruksi agent yang terkait UI. PD-26 **tidak** mengizinkan database, backend, autentikasi, integrasi layanan eksternal, deployment, atau fitur operasional (termasuk Class Booking dan Facility Booking); Stage 9 tetap ditunda; kontak awal hanya berupa tautan email atau WhatsApp tanpa pemrosesan data di server. PD-26 tidak mengubah G0, G2, OD-01, OD-02, OD-03, OD-04, PD-24, PD-25, status Phase 0, maupun P0-05, dan tidak mengubah ketentuan bahwa implementasi produk di luar lingkup PD-26 dimulai paling cepat setelah G2. **Penegasan batas:** PD-26 (a) tidak menetapkan strategi rendering per halaman dan tidak menyelesaikan OD-08; (b) tidak menetapkan arsitektur implementasi final halaman maupun batas Server/Client; (c) tidak mengizinkan integrasi data atau implementasi fitur Phase 3; (d) tidak mengubah keputusan desain yang masih `Open` atau `Proposed`; (e) tidak menjadikan hasil pra-G2 sebagai desain final. Output design system, token, dan komponen presentasional yang dibuat sebelum G2 berstatus **provisional** dan wajib ditinjau ulang pada G2/P2-02. Selama OD-08 masih `Open`, pekerjaan pra-G2 dibatasi pada komponen presentasional, tanpa data fetching, tanpa state global, dengan interaktivitas yang diisolasi dalam komponen kecil; strategi rendering dan arsitektur final tidak boleh ditetapkan sepihak |
+| PD-27 | **Functional Demo Environment — Opsi C** (konfirmasi Owner 23 Desember 2026; tanggal persetujuan awal belum terverifikasi): pembelajaran memakai Class Booking, yaitu modul pertama TITIS. Implementasi awal sepenuhnya lokal, data fiktif/sintetis saja, pembayaran hanya simulasi, tanpa kredensial pembayaran live atau transaksi nyata. Bukan izin deployment atau penggunaan data nyata. Eksekusi memerlukan otorisasi task tersendiri; status gate dan Phase 3/4 tidak berubah. |
+| OD-02 | **Class Booking** dipilih sebagai Operational Module pertama (konfirmasi Owner 23 Desember 2026; tanggal persetujuan awal belum terverifikasi). |
 | OD-07 | **Ambang kelulusan validasi pasar (Owner Decision 13 November 2026)** — Alternatif **B. Balanced** dipilih dengan parameter: (D1) target 5 bisnis independen, semua indikator minimum Bukti Pengalaman, ≥3 indikator Bukti Perilaku, ≥1 indikator Bukti Komersial, WTP minimum Bukti Perilaku, estimasi 4–6 minggu; (D2) minimal 1 responden formal per bisnis (pemilik/pengambil keputusan), manajer/staf bukan responden formal, G17/G19 tidak berubah; (D3) **WTP T4/T5 = Bukti Komersial** (selaras PRD/TASK, mengatasi konflik Second Opinion); (D4) baseline Proceed **≥3 indikator Tinggi**; RP dan WTP **tidak wajib** termasuk dalam tiga indikator High tersebut, tetapi keduanya tetap wajib memenuhi persyaratan bukti minimum Balanced (WTP minimum Bukti Perilaku per D3); DF tidak dihitung sebagai indikator High dan tidak menggantikan bukti responden; (D5) revisi terbatas P0-02 hanya untuk menyelaraskan klasifikasi T4/T5, ambang Balanced, dan baseline Proceed; (D6) timebox **target 4 minggu, maksimal perpanjangan 2 minggu, batas keras 6 minggu** (bukan 5+2 atau 6+2); (D7) DF = penilaian Owner, terpisah dari bukti responden, bukan indikator High, tidak menggantikan Experience/Behavioral/Commercial — **threshold DF ditetapkan pada D11, Owner Confidence pada D12, dan Reusable Pattern pada D13**; (D8) **Threshold Balanced diterapkan agregat pada 5 bisnis**, bukti tetap tercatat per bisnis, minimal 1 formal respondent per bisnis; (D9) **Evaluasi final setelah 5 bisnis** — jika Proceed tidak tercapai → Iterate/Stop berdasarkan bukti, tanpa aturan tambahan; (D10) **No early exit** — Proceed tidak ditetapkan sebelum 5 bisnis selesai divalidasi; (D11) **DF: Low/Medium/High** dengan kriteria operasional, Proceed mensyaratkan DF minimal Medium; (D12) **Owner Confidence: skala 1–10**, catatan keyakinan, bukan hard gate; (D13) **Reusable Pattern: pertimbangan dalam DF**, tidak wajib, bukan hard gate; (D14) **Komposisi 3 High indicators** — minimum 3 High untuk Proceed, **tidak wajib RP & WTP termasuk di dalamnya**. |
 | K-09 | **Sampling methodology: Single Provisional Segment (Owner Decision 21 November 2026)** — SEG-01 Studio Yoga Independen (Lokasi Fisik, Kegiatan Terjadwal) dipilih sebagai single provisional segment untuk Phase 0 Market Validation. 5 bisnis independen; Model A (studio mengelola kelas sendiri), Model B (ruang sewa ke instruktur eksternal), Model C (hybrid) — semua tiga eligible, dicatat terpisah; Class Booking + Facility Booking divalidasi parallel. K-09 menetapkan unit evaluasi dan distribusi 5 bisnis ke satu segmen provisional; OD-01 (segmen final) tetap di G1 setelah G0. |
 
 > **Klarifikasi OD-07 (21 November 2026):** D14 adalah aturan final untuk komposisi tiga indikator High. Minimum 3 indikator High diperlukan untuk Proceed; RP dan WTP tidak wajib termasuk di dalamnya, tetapi keduanya tetap harus memenuhi persyaratan bukti minimum Balanced. DF tidak dihitung sebagai indikator High; DF minimal Medium; Owner Confidence adalah catatan pendukung; Reusable Pattern adalah pertimbangan DF. Tidak ada early exit: Proceed hanya setelah lima bisnis selesai.
 
-> PD-24 menetapkan framework frontend, bukan strategi rendering. Arah hybrid SSG/SSR/Client Components adalah rekomendasi untuk OD-08; OD-08 tetap `Open` sampai Owner memutuskan.
+> PD-24 menetapkan framework frontend, bukan strategi rendering. Arah hybrid SSG/SSR/Client Components adalah rekomendasi untuk OD-08; OD-08 kini `Deferred`. Penyebutan status `Open` pada PD-26 mencerminkan status saat PD-26 disetujui. PD-27 adalah lingkup demo lokal terpisah; batas Public pada PD-26 tetap berlaku.
 
 > PD-15 dan PD-16 disetujui Owner pada 9 November 2026 sebagai keputusan proses. Persetujuan tersebut tidak berarti gate G0–G6 sudah dilalui dan tidak menetapkan ambang OD-07.
 
@@ -665,18 +669,24 @@ PD-07 sampai PD-14, PD-17, dan PD-18 ditinjau Owner pada P1-08 sebelum G1. PD ya
 | ID | Keputusan yang belum diambil | Wajib diputuskan sebelum |
 |---|---|---|
 | OD-01 | Segmen bisnis pertama | G1 |
-| OD-02 | Operational Module pertama | G1 |
 | OD-03 | Tech stack backend, database, authentication, testing, hosting, dan detail frontend di luar PD-24 | G2 |
-| OD-04 | Data isolation dan model deployment per klien (termasuk apakah satu backend per klien) | Pola: G3. Pembuktian isolasi: G4 |
 | OD-05 | Lisensi dan kepemilikan (kode, konten, data, aset) | G4, dan sebelum repository dipublikasikan |
 | OD-06 | Post-Deployment Responsibility dan model maintenance | G4, dan sebelum proyek klien pertama disepakati |
-| OD-08 | Pendekatan rendering per halaman (rekomendasi: hybrid SSG/SSR/Client Components; bukan keputusan final) | G2 |
 | OD-09 | Target dan budget performa per proyek | G2 — wajib; budget dipakai pada G3 |
 | OD-10 | Cakupan fondasi desain Core: tema gelap, multi-bahasa, level motion default | G2 — boleh ditunda eksplisit bila tidak memengaruhi G3 |
 | OD-11 | Matriks viewport dan breakpoint | G2 — boleh ditunda eksplisit bila tidak memengaruhi G3 |
 | OD-12 | Mekanisme pembayaran (hanya jika modul terpilih membutuhkannya) | G2 |
 | OD-13 | Mekanisme integrasi WhatsApp (hanya jika termasuk scope proyek) | G3 |
-| OD-14 | Detail hak akses dashboard (peran dan izin) dan kebutuhan backend | G2 |
+
+### Provisional dan Deferred
+
+| ID | Status | Arah awal dan batas |
+|---|---|---|
+| OD-04 | `Provisional` | Demo dimulai dengan satu studio fiktif dan `studio_id`. Model deployment dan isolasi produksi belum diputuskan; pola di G3, pembuktian di G4. |
+| OD-08 | `Deferred` | Arah awal demo: akses database melalui sisi server Next.js. Mekanisme akses, rendering per halaman dan batas Server/Client belum difinalisasi; G2 tetap berlaku. |
+| OD-14 | `Deferred` | Demo dimulai dengan `Client Business Owner` (Owner studio) dan `Client` (pelanggan); Staff ditunda. Dashboard privat tetap memerlukan login (PD-20); detail peran dan izin belum final untuk G2. |
+
+**Arah awal Class Booking (PD-27):** *Guest booking* dengan nama dan email sintetis; akun Client ditunda. Email yang belum diverifikasi tidak membuktikan kepemilikan booking atau memberi izin untuk membaca, mengubah, atau membatalkannya. Kapasitas disimpan pada `class_sessions`.
 
 ### Superseded
 
@@ -755,5 +765,6 @@ PD-07 sampai PD-14, PD-17, dan PD-18 ditinjau Owner pada P1-08 sebelum G1. PD ya
 | 7 | 2026-11-12 | Menyelaraskan §9.3 dengan Keputusan Owner G17 (responden formal hanya pemilik/pengambil keputusan; manajer/staf bukan responden formal) dan G19 (batas observasi staf dan klarifikasi informal). Tidak mengubah positioning, scope, atau status keputusan lain; OD-07 tetap `Open`; P0-01 acceptance tetap `NOT RECORDED`. |
 | 8 | 2026-11-21 | Dokumentasi repair Phase 1: menyelaraskan status OD-07 sebagai `Approved` sesuai §14; menyelaraskan D4 dengan D14 (tiga indikator High tidak wajib mencakup RP & WTP, tetapi keduanya tetap wajib memenuhi bukti minimum Balanced); menyelaraskan D7 dengan D11–D13; menegaskan lima bisnis dan no early exit; memperbaiki riwayat P0-01 acceptance; memberi label `Proposed` pada istilah One Core Operational Workflow. Tidak mengubah scope produk atau keputusan `Open`/`Proposed` lain. |
 | 9 | 2026-12-10 | Mencatat PD-26 (izin terbatas implementasi frontend publik di atas baseline PD-24 tanpa menunggu G2; dasar keputusan Owner 8 Desember 2026) beserta penegasan batasnya: strategi rendering per halaman (OD-08) dan arsitektur implementasi final tidak ditetapkan; hasil design system, token, dan komponen presentasional pra-G2 berstatus provisional dan wajib ditinjau ulang pada G2/P2-02; integrasi data dan fitur Phase 3 tetap di luar izin. Tidak mengubah G0, G2, OD-01–OD-04, PD-24, PD-25, status Phase 0/P0-05, maupun ketentuan implementasi produk paling cepat setelah G2 di luar lingkup PD-26. |
+| 10 | 2026-12-23 | Mencatat OD-02, PD-27 dan arah awal demo lokal; tidak mengubah status gate, OD-03, atau OD-12. |
 
 > **Catatan status historis:** penyebutan OD-07 `Open` dan P0-01 `NOT RECORDED` pada entri Revisi 7 adalah status pada 12 November 2026. Status terkini: OD-07 `Approved` (13 November 2026; klarifikasi 21 November 2026) dan P0-01 acceptance `RECORDED` (12 November 2026).

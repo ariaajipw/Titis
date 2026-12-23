@@ -60,13 +60,13 @@ Daftar ini adalah **katalog kandidat bentuk interaksi perusahaan–pelanggan**, 
 | Kandidat | Status |
 |---|---|
 | Ticketing | Kandidat — belum dipilih |
-| Booking | Kandidat — belum dipilih |
+| Booking | Class Booking dipilih (OD-02); varian lain belum dipilih |
 | Reservation | Kandidat — belum dipilih |
 | Ordering | Kandidat — belum dipilih |
 | Rental | Kandidat — belum dipilih |
 | Service Request | Kandidat — belum dipilih |
 
-Segmen bisnis dan modul pertama belum dipilih; pemilihan didasarkan pada validasi kebutuhan bisnis. Sistem internal perusahaan (POS, inventory, HR, akuntansi) berada di luar fokus saat ini dan tidak ditambahkan tanpa keputusan eksplisit.
+Segmen bisnis pertama (OD-01) tetap `Open`. Class Booking dipilih sebagai modul pertama (OD-02); pemilihan ini tidak menyatakan validasi pasar selesai. Sistem internal perusahaan (POS, inventory, HR, akuntansi) berada di luar fokus saat ini dan tidak ditambahkan tanpa keputusan eksplisit.
 
 ## 5. Model Pengembangan
 
@@ -103,7 +103,7 @@ Rincian task, fase, dan decision gate ada di [`TASK.md`](TASK.md) §2 dan §3.
 
 **Frontend baseline sudah disetujui Owner (PD-24):** Next.js 15 App Router, React, TypeScript, dan Tailwind CSS v4, dengan custom TITIS Design System. Arah rendering yang direkomendasikan adalah hybrid SSG / SSR / Client Components; strategi rendering per halaman (OD-08) belum final. shadcn/ui, GSAP, Lenis, dan Three.js bersifat opsional/selektif.
 
-**Backend, database, authentication, testing, dan hosting belum diputuskan** (OD-03, OD-04, OD-08, OD-09, OD-10, OD-11, OD-12, OD-13, OD-14 tetap `Open`). Hosting harus dievaluasi ulang untuk kebutuhan runtime Next.js; Cloudflare dipilih sebagai platform (PD-25), tetapi produk Cloudflare belum diputuskan; Vercel atau provider lain tidak otomatis dipilih. Static export tidak diasumsikan mampu memenuhi seluruh kebutuhan SSR, autentikasi server-side, atau fitur runtime.
+**Backend, database, authentication, testing, dan hosting belum diputuskan** (OD-03, OD-09–OD-13 tetap `Open`; OD-04 `Provisional` untuk demo lokal; OD-08 dan OD-14 `Deferred`). Hosting harus dievaluasi ulang untuk kebutuhan runtime Next.js; Cloudflare dipilih sebagai platform (PD-25), tetapi produk Cloudflare belum diputuskan; Vercel atau provider lain tidak otomatis dipilih. Static export tidak diasumsikan mampu memenuhi seluruh kebutuhan SSR, autentikasi server-side, atau fitur runtime.
 
 **Implementasi eksperimen Phase 1 (belum disetujui sebagai produk):**
 - Public demo website TITIS Core dengan 7 halaman (Home, About, Classes, Schedule, Instructors, Facilities, Contact) menggunakan konten sintetis fiktif (studio yoga "Nadi Yoga Studio").
@@ -178,9 +178,9 @@ pnpm lint              # next lint (interactive setup required on first run)
 
 ## 11. Batasan Saat Ini
 
-- **Belum ada modul operasional** — OD-02 (modul pertama) belum dipilih; tidak ada booking, reservation, ticketing, ordering, rental, atau service request.
-- **Belum ada dashboard privat** — autentikasi, RBAC, dan dashboard owner belum diimplementasikan (PD-20, OD-14 `Open`).
-- **Belum ada autentikasi/otorisasi** — OD-09, OD-10, OD-11, OD-14 `Open`.
+- **Belum ada modul operasional yang diimplementasikan** — Class Booking dipilih (OD-02); PD-27 adalah demo lokal dengan data sintetis dan pembayaran simulasi saja.
+- **Belum ada dashboard privat** — autentikasi, RBAC, dan dashboard owner belum diimplementasikan (PD-20, OD-14 `Deferred`).
+- **Belum ada autentikasi/otorisasi** — cakupan final mengikuti OD-03 dan OD-14.
 - **Belum ada integrasi WhatsApp/pembayaran/notifikasi** — OD-12, OD-13 `Open`.
 - **Belum ada CMS** — konten menggunakan Static Config/TypeScript di `src/content/` (PD-19 `Proposed`).
 - **Belum ada security audit / accessibility audit** — security headers baseline saja; WCAG 2.2 AA dan Core Web Vitals belum diuji.

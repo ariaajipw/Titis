@@ -20,8 +20,8 @@ Dokumen ini menetapkan **batas** (boundary) dan **kriteria keputusan teknis**, b
 
 Yang sengaja **tidak** dilakukan:
 
-1. **Tidak** menulis implementasi atau spesifikasi detail Ticketing, Booking, Reservation, Ordering, Rental, atau Service Request. Modul pertama belum dipilih (OD-02). Setiap modul kelak memiliki spesifikasi tersendiri.
-2. **Tidak** mengunci tech stack yang masih `Open`, pendekatan rendering, model deployment, atau lisensi. Frontend baseline sudah ditetapkan Owner (PD-24); OD-03 mencakup backend, database, authentication, testing, hosting, dan detail frontend di luar PD-24; OD-08 (rendering per halaman), OD-04, dan OD-05 tetap `Open`.
+1. **Tidak** menulis implementasi atau spesifikasi detail Ticketing, Booking, Reservation, Ordering, Rental, atau Service Request. Class Booking dipilih sebagai modul pertama (OD-02). Setiap modul kelak memiliki spesifikasi tersendiri.
+2. **Tidak** mengunci tech stack yang masih `Open`, pendekatan rendering, model deployment, atau lisensi. Frontend baseline sudah ditetapkan Owner (PD-24); OD-03 mencakup backend, database, authentication, testing, hosting, dan detail frontend di luar PD-24; OD-08 `Deferred`, OD-04 `Provisional` untuk demo lokal, dan OD-05 tetap `Open`.
 3. **Tidak** membangun platform plugin atau infrastruktur untuk skala yang belum ada.
 
 > **Bangun modularitas pada level kode, business logic, data, dan UI, bukan langsung membangun platform plugin.**
@@ -616,7 +616,7 @@ Pemisahan ini melengkapi §3.1 dan bersifat konseptual. Dokumen ini **tidak** me
 
 Aturan:
 
-1. **Satu proyek klien bukan tenant otomatis** dalam satu aplikasi SaaS. Model deployment dan isolasi data tetap OD-04 (`Open`).
+1. **Satu proyek klien bukan tenant otomatis** dalam satu aplikasi SaaS. Model deployment dan isolasi produksi pada OD-04 belum final.
 2. Setiap proyek memilih satu Operational Module sesuai kebutuhannya; katalog modul bukan daftar modul aktif.
 3. Abstraksi hanya dibuat setelah pola terbukti berulang. Fitur yang baru dipakai sekali tetap berada di Client-Specific Layer.
 4. Pemindahan kode atau pola ke Core memerlukan bukti penggunaan lintas proyek, evaluasi dampak, dan ADR (§16).
@@ -775,9 +775,9 @@ Prinsip bila dibutuhkan:
 - **Retensi, deletion, dan export:** ditentukan per modul dan per klien (terkait OD-06).
 - Data klien tidak boleh ada di repository, termasuk data contoh yang berasal dari klien sungguhan.
 
-### 8.2 Tiga pola deployment dan isolasi (Open — OD-04)
+### 8.2 Tiga pola deployment dan isolasi produksi (OD-04 belum final)
 
-Pola dipilih berdasarkan kriteria §8.3. **Belum ada yang dipilih.** Karena setiap proyek memiliki satu workflow operasional dengan data aktivitas pelanggan (PD-21), pilihan nyata untuk data operasional adalah dua pola terakhir.
+Model produksi dipilih berdasarkan §8.3 dan belum diputuskan. Demo lokal memakai satu studio fiktif dan `studio_id` sebagai arah `Provisional` (`PRD.md` §14). Karena setiap proyek memiliki satu workflow operasional dengan data aktivitas pelanggan (PD-21), pilihan nyata untuk data operasional adalah dua pola terakhir.
 
 | Pola | Cocok untuk | Konsekuensi |
 |---|---|---|
@@ -904,9 +904,9 @@ Prinsip ini berlaku lintas proyek dan tidak memilih teknologi keamanan tertentu.
 
 ---
 
-## 11. Frontend, Rendering, dan Pemilihan Teknologi (PD-24; Open — OD-03, OD-08)
+## 11. Frontend, Rendering, dan Pemilihan Teknologi (PD-24, OD-03, OD-08)
 
-Frontend baseline ditetapkan Owner melalui PD-24. Tech stack yang masih `Open` (OD-03) mencakup backend, database, authentication, testing, hosting, dan detail frontend di luar PD-24. Pendekatan rendering per halaman (OD-08) tetap `Open`; arah hybrid SSG/SSR/Client Components dicatat sebagai rekomendasi, bukan keputusan final.
+Frontend baseline ditetapkan Owner melalui PD-24. Tech stack yang masih `Open` (OD-03) mencakup backend, database, authentication, testing, hosting, dan detail frontend di luar PD-24. OD-08 `Deferred`; akses database melalui sisi server Next.js adalah arah awal demo lokal. Rendering per halaman, batas Server/Client, dan mekanisme akses belum final (`PRD.md` §14).
 
 ### 11.1 Frontend baseline (Approved — PD-24)
 
@@ -916,7 +916,7 @@ Frontend baseline ditetapkan Owner melalui PD-24. Tech stack yang masih `Open` (
 | UI Library | React |
 | Language | TypeScript |
 | Styling | Tailwind CSS v4 |
-| Rendering | Rekomendasi hybrid SSG / SSR / Client Components; strategi per halaman tetap OD-08 (`Open`) |
+| Rendering | Rekomendasi hybrid SSG / SSR / Client Components; strategi per halaman `Deferred` (OD-08) |
 | Component Foundation | Custom TITIS Design System |
 | shadcn/ui | Opsional dan selektif; bukan kewajiban |
 | GSAP | Untuk kebutuhan interaksi dan animasi yang relevan |
@@ -1144,10 +1144,10 @@ Evaluasi abstraksi dilakukan setelah modul pertama dan kedua selesai, berdasarka
 ### ADR-001 — Frontend baseline Next.js App Router
 - Status: Approved
 - Tanggal: 2026-11-09
-- Mengacu ke keputusan: PD-24; OD-03 dan OD-08 tetap Open untuk bagian yang belum diputuskan
+- Mengacu ke keputusan: PD-24; OD-03 `Open` dan OD-08 `Deferred`
 - Konteks: Konsep sebelumnya memakai Vite. Owner menyetujui Next.js App Router sebagai frontend framework pengganti.
 - Opsi yang dipertimbangkan (dengan kriteria yang sama): Vite (stack konsep sebelumnya) dan Next.js App Router (disetujui Owner). Perbandingan terperinci tidak tersedia di repository; keputusan Owner dicatat sebagai dasar.
-- Keputusan: Frontend baseline mengikuti PD-24: Next.js App Router, React, TypeScript, Tailwind CSS v4, custom TITIS Design System; shadcn/ui, GSAP, Lenis, dan Three.js opsional/selektif. ADR ini tidak menetapkan rendering per halaman; OD-08 tetap `Open`.
+- Keputusan: Frontend baseline mengikuti PD-24: Next.js App Router, React, TypeScript, Tailwind CSS v4, custom TITIS Design System; shadcn/ui, GSAP, Lenis, dan Three.js opsional/selektif. ADR ini tidak menetapkan rendering per halaman; OD-08 `Deferred`.
 - Konsekuensi (biaya, risiko, hal yang dikorbankan): hosting dan runtime harus dievaluasi ulang; static export tidak diasumsikan cukup untuk SSR/autentikasi server-side; versi package belum dikunci; OD-08 tetap menentukan rendering per halaman.
 - Disetujui Owner: ya (2026-11-09)
 
@@ -1155,7 +1155,7 @@ Evaluasi abstraksi dilakukan setelah modul pertama dan kedua selesai, berdasarka
 
 ## 17. Keputusan Terbuka Terkait Arsitektur
 
-Status dan syarat waktu ada di `PRD.md` §14. Daftar ini hanya penunjuk untuk keputusan yang masih `Open`; frontend baseline PD-24 sudah `Approved` dan dicatat di `ARCHITECTURE.md` §11.1 serta ADR-001.
+Status dan syarat waktu ada di `PRD.md` §14. Daftar ini hanya penunjuk untuk keputusan berstatus `Open`, `Provisional`, atau `Deferred`; frontend baseline PD-24 sudah `Approved` dan dicatat di `ARCHITECTURE.md` §11.1 serta ADR-001.
 
 | Topik | Rujukan | Dikerjakan di |
 |---|---|---|
