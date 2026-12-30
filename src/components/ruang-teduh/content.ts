@@ -33,19 +33,28 @@ export const copy = {
       eyebrow: "Yoga & wellness studio concept",
       heading: "Find your space to slow down.",
       lead: "Ruang Teduh is a fictional studio concept shaped by soft light, warm materials, and a quieter pace. Explore the ideas behind the space and the kinds of practice it imagines.",
-      cta: "View classes",
+      cta: "View Classes",
       note: "An illustrative concept, not an operating studio.",
       alt: "Illustrative studio interior with soft window light, a yoga mat, a cushion, and a plant.",
       caption: "Illustrative interior study",
     },
     classes: {
-      heading: "Ways to move.",
+      heading: "Class Selection",
       description: "A small, illustrative set of class concepts. Each one is an idea for the studio, not a live offer.",
+      imageSlot: "Image placeholder",
       items: [
         { title: "Hatha Yoga", description: "Slow postures and steady breath, with time to find your own pace." },
         { title: "Vinyasa Yoga", description: "Flowing movement guided by the breath, one transition at a time." },
         { title: "Yin Yoga", description: "Longer holds and quieter moments, making room to soften." },
       ],
+    },
+    firstExperience: {
+      heading: "Your First Experience",
+      description: "Start by exploring the styles above to see how each one approaches movement and breath. Visit How to Join for information about classes and visits.",
+    },
+    faq: {
+      classConcepts: "What do the classes on this page represent?",
+      availability: "Can I book a class or visit the studio?",
     },
   },
   id: {
@@ -65,19 +74,28 @@ export const copy = {
       eyebrow: "Konsep studio yoga & wellness",
       heading: "Temukan ruang untuk memperlambat langkah.",
       lead: "Ruang Teduh adalah konsep studio fiktif yang dibentuk oleh cahaya lembut, material hangat, dan ritme yang lebih tenang. Jelajahi gagasan di balik ruang ini dan jenis latihan yang dibayangkannya.",
-      cta: "Lihat kelas",
+      cta: "Lihat Kelas",
       note: "Sebuah konsep ilustratif, bukan studio yang beroperasi.",
       alt: "Ilustrasi interior studio dengan cahaya jendela lembut, matras yoga, bantal, dan tanaman.",
       caption: "Studi interior ilustratif",
     },
     classes: {
-      heading: "Cara untuk bergerak.",
+      heading: "Pilihan Kelas",
       description: "Sejumlah kecil konsep kelas ilustratif. Masing-masing adalah gagasan untuk studio ini, bukan penawaran yang berjalan.",
+      imageSlot: "Slot gambar",
       items: [
         { title: "Hatha Yoga", description: "Postur perlahan dan napas yang stabil, dengan waktu untuk menemukan ritme Anda sendiri." },
         { title: "Vinyasa Yoga", description: "Gerakan mengalir yang mengikuti napas, satu perpindahan demi satu perpindahan." },
         { title: "Yin Yoga", description: "Tahanan lebih lama dan momen yang lebih tenang, memberi ruang untuk melunak." },
       ],
+    },
+    firstExperience: {
+      heading: "Pengalaman Pertama",
+      description: "Mulailah dengan mengenal pilihan kelas di atas dan cara masing-masing memadukan gerak dan napas. Buka Cara Bergabung untuk mengetahui status kelas dan kunjungan.",
+    },
+    faq: {
+      classConcepts: "Apa yang ditampilkan dalam pilihan kelas di halaman ini?",
+      availability: "Bisakah saya memesan kelas atau mengunjungi studio?",
     },
   },
 };
