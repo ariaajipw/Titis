@@ -52,9 +52,17 @@ export const copy = {
       heading: "Your First Experience",
       description: "Start by exploring the styles above to see how each one approaches movement and breath. Visit How to Join for information about classes and visits.",
     },
-    faq: {
-      classConcepts: "What do the classes on this page represent?",
+    homeFaq: {
+      classDifferences: {
+        question: "How are Hatha, Vinyasa, and Yin different?",
+        answer: "Hatha focuses on steady movement and attention to posture. Vinyasa flows with the breath. Yin is quieter, with postures held longer.",
+      },
       availability: "Can I book a class or visit the studio?",
+    },
+    homeContact: {
+      description: "On a real studio's site, this button opens the studio's WhatsApp. It is intentionally disabled in this sample.",
+      whatsappLabel: "Chat on WhatsApp",
+      classesLink: "Explore Classes",
     },
   },
   id: {
@@ -93,9 +101,17 @@ export const copy = {
       heading: "Pengalaman Pertama",
       description: "Mulailah dengan mengenal pilihan kelas di atas dan cara masing-masing memadukan gerak dan napas. Buka Cara Bergabung untuk mengetahui status kelas dan kunjungan.",
     },
-    faq: {
-      classConcepts: "Apa yang ditampilkan dalam pilihan kelas di halaman ini?",
+    homeFaq: {
+      classDifferences: {
+        question: "Apa bedanya Hatha, Vinyasa, dan Yin?",
+        answer: "Hatha berfokus pada gerakan yang mantap dan perhatian pada postur. Vinyasa mengalirkan gerak mengikuti napas. Yin lebih tenang, dengan postur yang ditahan lebih lama.",
+      },
       availability: "Bisakah saya memesan kelas atau mengunjungi studio?",
+    },
+    homeContact: {
+      description: "Di situs studio sungguhan, tombol ini membuka WhatsApp studio. Di contoh ini sengaja dinonaktifkan.",
+      whatsappLabel: "Chat via WhatsApp",
+      classesLink: "Jelajahi Kelas",
     },
   },
 };

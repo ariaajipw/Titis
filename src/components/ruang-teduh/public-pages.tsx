@@ -77,7 +77,7 @@ function PublicShell({ locale, slug = "", children }: { locale: Locale; slug?: P
 }
 
 export function PublicHome({ locale }: { locale: Locale }) {
-  const { hero, classes, firstExperience, faq, placeholder, contactUnavailable } = copy[locale];
+  const { hero, classes, firstExperience, homeFaq, homeContact, placeholder } = copy[locale];
   const howToJoin = publicPath(locale, "how-to-join");
   const howToJoinLabel = pageTitle(locale, "how-to-join");
 
@@ -137,11 +137,11 @@ export function PublicHome({ locale }: { locale: Locale }) {
           <h2 id="faq-title">FAQ</h2>
           <div className="rt-home-faq">
             <details>
-              <summary>{faq.classConcepts}</summary>
-              <p>{classes.description}</p>
+              <summary>{homeFaq.classDifferences.question}</summary>
+              <p>{homeFaq.classDifferences.answer}</p>
             </details>
             <details>
-              <summary>{faq.availability}</summary>
+              <summary>{homeFaq.availability}</summary>
               <p>{placeholder}</p>
             </details>
           </div>
@@ -150,7 +150,15 @@ export function PublicHome({ locale }: { locale: Locale }) {
       <section className="rt-home-section rt-home-contact" aria-labelledby="contact-title">
         <div className="rt-container rt-home-split">
           <h2 id="contact-title">{pageTitle(locale, "contact")}</h2>
-          <p className="rt-lead">{contactUnavailable}</p>
+          <div>
+            <p className="rt-lead" id="home-contact-whatsapp-description">{homeContact.description}</p>
+            <div className="rt-home-contact-actions">
+              <button className="rt-action" type="button" disabled aria-describedby="home-contact-whatsapp-description">
+                {homeContact.whatsappLabel}
+              </button>
+              <a href={publicPath(locale, "classes")}>{homeContact.classesLink}</a>
+            </div>
+          </div>
         </div>
       </section>
     </PublicShell>
