@@ -6,7 +6,7 @@
 |---|---|
 | Dokumen | Execution Roadmap — urutan eksekusi, gate, dan status task |
 | Status dokumen | **Ready for Owner Review** — revisi konsolidasi DOC-03, perbaikan pasca-verifikasi DOC-04, amendment protokol P0-01 (D1–D8), dokumentasi Keputusan Owner G17/G19, pencatatan acceptance Owner P0-01, **Documentation Repair Phase 1 (OD-07/D4-D14, BD-02, revision metadata)**, dan **rekonsiliasi dokumentasi P0-05 (indeks, acceptance draft, koreksi backup, K-09)**, serta **pencatatan PD-26 (izin terbatas frontend publik)**; Phase 0–2 terperinci; Phase 3–6 berupa placeholder; bukan Approved |
-| Revisi | 27 — 2026-12-23 |
+| Revisi | 28 — 2026-12-24 |
 | Owner | Aria |
 | Sumber | `PRD.md` (keputusan dan status), `ARCHITECTURE.md`, `DESIGN.md`, `AGENTS.md` |
 
@@ -53,7 +53,7 @@ Status Phase 0 berubah menjadi `In Progress` **hanya** ketika ada task `P0-xx` y
 
 ### 2.1 PD-27-01 — TITIS Local Database Foundation
 
-**Status:** `In Progress`. **Persetujuan:** Owner mengotorisasi task ini pada 23 Desember 2026 berdasarkan [PD-27 dan OD-02](PRD.md#14-decision-register). Pekerjaan ini khusus pembelajaran Class Booking lokal, di luar fase implementasi produk dan gate produksi. OD-04 tetap `Provisional`; persetujuan ini tidak menetapkan isolasi produksi, multi-tenant, Staff, pembayaran, atau integrasi aplikasi.
+**Status:** `Done`. **Persetujuan:** Owner mengotorisasi task ini pada 23 Desember 2026 berdasarkan [PD-27 dan OD-02](PRD.md#14-decision-register). Pekerjaan ini khusus pembelajaran Class Booking lokal, di luar fase implementasi produk dan gate produksi. OD-04 tetap `Provisional`; persetujuan ini tidak menetapkan isolasi produksi, multi-tenant, Staff, pembayaran, atau integrasi aplikasi.
 
 **Lingkup:** konfigurasi Supabase lokal; migration `studios` dan `class_types` dengan foreign key, constraints, dan unique index; RLS aktif tanpa policy; pencabutan privilege dari `anon` dan `authenticated`; dan seed untuk satu studio fiktif Ruang Teduh. Signup publik dinonaktifkan, dengan provider email tetap aktif.
 
@@ -69,6 +69,8 @@ Status Phase 0 berubah menjadi `In Progress` **hanya** ketika ada task `P0-xx` y
 4. `class_types` tanpa `studio_id` atau dengan studio yang tidak valid ditolak.
 5. Nama kelas duplikat dalam studio yang sama ditolak, termasuk variasi kapitalisasi dan spasi di awal atau akhir.
 6. Seed menghasilkan tepat satu studio sintetis Ruang Teduh yang dapat diverifikasi setelah reset.
+
+**Konfirmasi penyelesaian Owner (24 Desember 2026):** kedua migration ditulis sendiri oleh Owner, dibaca, dan direview sebelum diterapkan; reset database lokal berhasil; keenam kriteria selesai terkonfirmasi; hasil akhir tepat 1 studio sintetis Ruang Teduh dan 3 class type. Laporan: [`docs/technical/PD-27-01-REPORT.md`](docs/technical/PD-27-01-REPORT.md). Status task menjadi `Done`; status fase produk, gate, dan keputusan lain tidak berubah.
 
 ---
 
@@ -1247,6 +1249,7 @@ Rubrik ini dirancang **kompatibel penuh** dengan template Validation Evidence Lo
 | 25 | 2026-12-10 | **Pencatatan PD-26 (izin terbatas frontend publik)**: menambahkan pengecualian terbatas pada §2 yang merujuk `PRD.md` §14; status `Product Implementation` tetap `Not Started`, izin tidak berarti pekerjaan sudah dimulai, Phase 3 tidak dimulai, dan G2 tidak digantikan atau dilewati. Tidak mengubah G0, G2, status Phase 0/P0-05, dependensi Phase 3, maupun gate lainnya. |
 | 26 | 2026-12-23 | Merujuk OD-02 dan PD-27; pemilihan modul tidak menyelesaikan task atau gate. |
 | 27 | 2026-12-23 | Mencatat otorisasi Owner dan kriteria selesai PD-27-01 untuk fondasi database Class Booking lokal; status fase produk dan gate tidak berubah. |
+| 28 | 2026-12-24 | Mencatat status selesai PD-27-01 berdasarkan konfirmasi Owner: kedua migration ditulis sendiri oleh Owner, dibaca, dan direview sebelum diterapkan; reset lokal berhasil; enam kriteria terkonfirmasi; hasil akhir 1 studio sintetis Ruang Teduh dan 3 class type; laporan di `docs/technical/PD-27-01-REPORT.md`. Status fase produk, gate, dan keputusan lain tidak berubah. |
 
 > **Catatan riwayat:** path `docs/...` pada entri 8–10 mencerminkan lokasi final setelah DOC-04 (Revisi 11); pada saat entri tersebut dibuat, file masih berada di root. Isi dan tanggal entri tidak diubah.
 

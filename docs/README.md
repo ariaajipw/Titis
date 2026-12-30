@@ -25,7 +25,7 @@ Dokumentasi pendukung meliputi:
 | `decisions/` | Review keputusan Owner (OD-07), independent second opinion, decision worksheet, conflict resolution review |
 | `legacy-reference/` | Arsip historis terbatas dari workspace legacy; bukan sumber keputusan aktif |
 | `design/` | Design brief, exploration, visual specification (kosong saat ini) |
-| `technical/` | Technical specification, architecture decision records, review (kosong saat ini) |
+| `technical/` | Technical specification, architecture decision records, review |
 | `operations/` | Deployment guide, handover docs, runbooks (kosong saat ini) |
 
 Folder kategori mengikuti `AGENTS.md` §2.1. Subfolder tambahan dibuat hanya ketika sudah diperlukan; folder kategori kosong yang sudah ditetapkan tidak dihapus.
@@ -119,7 +119,13 @@ Draft persiapan operasional untuk P0-05. **Status: draft — bukan izin fieldwor
 |---|---|---|---|
 | [`SECURITY.md`](SECURITY.md) | P1-08 / PD-17 | Draft — for Owner Review; not Approved | Dokumen pendukung: katalog kontrol SEC-01–SEC-14, bukti verifikasi, keputusan terbuka, dan referensi OWASP; tidak menggantikan `ARCHITECTURE.md` atau Decision Register |
 
-*(Design, Technical, Operations folders kosong — akan diisi saat diperlukan)*
+### Technical (`docs/technical/`)
+
+| File | Task/Keputusan | Status | Jenis |
+|---|---|---|---|
+| [`PD-27-01-REPORT.md`](technical/PD-27-01-REPORT.md) | PD-27-01 | Selesai — Owner-confirmed (24 Desember 2026) | Laporan teknis fondasi database lokal Class Booking; bukti runtime Owner dan audit statis worktree |
+
+*(Design dan Operations folders kosong — akan diisi saat diperlukan)*
 
 ---
 
