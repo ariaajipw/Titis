@@ -280,7 +280,7 @@ Identitas klien selalu diturunkan dari brand brief klien, bukan dari identitas T
 
 Halaman: beranda, tentang, layanan atau produk (katalog informasi, tanpa commerce engine), portofolio dan studi kasus, tim, mitra dan klien, testimoni, berita atau artikel, acara, karier, FAQ, dan kontak. **Tidak semua perusahaan membutuhkan semuanya**; halaman dipilih dan diurutkan per klien. Pola section baru diajukan sebagai komponen Core hanya jika terbukti dipakai lebih dari satu proyek.
 
-**Public Ruang Teduh.** Lima route terpisah sesuai kebutuhan studio: **Beranda, Kelas, Cara Bergabung, Tentang, dan Kontak**. Beranda merangkum empat halaman lain dan mengarahkan pengunjung ke halaman tujuan. Cara Bergabung hanya menjelaskan langkah informasional, termasuk menghubungi studio atau datang langsung ke studio.
+**Public Ruang Teduh.** Lima route terpisah: **Beranda, Kelas, Cara Bergabung, Tentang, dan Kontak**. Untuk demo fiktif ini, Cara Bergabung memberi panduan konseptual memilih dan mempersiapkan praktik. Kontak menjelaskan bahwa kanal komunikasi belum tersedia. Isi dan kebutuhan aset per halaman mengikuti [PD-30](PRD.md#detail-pd-30-konten-dan-aset-visual-ruang-teduh-public).
 
 **CTA WhatsApp.** Setiap CTA WhatsApp membuka langsung kanal WhatsApp resmi studio. Tidak ada formulir sebelum membuka WhatsApp yang meminta nama, nomor telepon, pilihan kelas, atau data pengunjung lainnya. Public tidak melakukan booking, mengumpulkan atau memproses data pengunjung, maupun menjalankan simulasi operasional. Tautan langsung ini tidak memberi izin untuk integrasi WhatsApp.
 
