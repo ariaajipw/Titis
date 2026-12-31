@@ -26,7 +26,7 @@ export default async function LocalBookingPage({
   const sessions = await demoSessions().catch(() => null);
   const confirmation = (
     <div className="space-y-2">
-      <p role="status" className="rounded border border-green-700 p-3">
+      <p role="status" className="demo-notice rounded p-3">
         Permintaan simulasi tersimpan. Ini bukan konfirmasi kelas atau jaminan kursi.
       </p>
       <a className="underline" href={`${bookingPath}?new=1`}>Mulai booking baru</a>
@@ -42,7 +42,7 @@ export default async function LocalBookingPage({
       </header>
       {submitted && confirmation}
       {sessions === null ? (
-        <p role="alert">Database demo tidak tersedia saat ini.</p>
+        <p role="alert" className="demo-notice rounded p-3">Database demo tidak tersedia saat ini.</p>
       ) : sessions.length === 0 ? (
         <p>Belum ada sesi contoh.</p>
       ) : (

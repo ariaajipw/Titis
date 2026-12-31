@@ -24,7 +24,6 @@ export const copy = {
     menu: "Menu",
     theme: "Dark mode",
     footer: "A fictional yoga and wellness studio concept.",
-    provisional: "Provisional page",
     placeholder: "This page is part of a fictional studio concept. Classes, bookings, and visits are not available.",
     contactUnavailable: "Contact details and channels are unavailable.",
     hero: {
@@ -39,6 +38,7 @@ export const copy = {
       caption: "Illustrative interior study",
     },
     classes: {
+      eyebrow: "Class concepts",
       heading: "Class Selection",
       description: "A small, illustrative set of class concepts. Each one is an idea for the studio, not a live offer.",
       imageSlot: "Image placeholder",
@@ -64,6 +64,21 @@ export const copy = {
       whatsappLabel: "Chat on WhatsApp",
       classesLink: "Explore Classes",
     },
+    about: {
+      eyebrow: "About the concept",
+      lead: "Ruang Teduh is a fictional yoga and wellness studio concept shaped by soft light, warm materials, and a quieter pace.",
+      body: "It is an exploration of how a welcoming studio space might feel, not an operating business. The class concepts on this site are illustrative ideas for that space.",
+    },
+    howToJoin: {
+      eyebrow: "Joining the concept",
+      lead: "Ruang Teduh is a fictional studio concept. There are no live classes, memberships, or registration to complete.",
+      body: "Explore the class concepts to see how Hatha, Vinyasa, and Yin each approach movement and breath. Booking, visits, and contact channels are not available in this concept.",
+      cta: "Explore Classes",
+    },
+    contact: {
+      eyebrow: "Contact details",
+      body: "Ruang Teduh is an illustrative studio concept, not an operating business. No phone number, email address, or messaging channel is available.",
+    },
   },
   id: {
     skip: "Lewati ke konten utama",
@@ -73,7 +88,6 @@ export const copy = {
     menu: "Menu",
     theme: "Tema gelap",
     footer: "Konsep studio yoga dan wellness fiktif.",
-    provisional: "Halaman sementara",
     placeholder: "Halaman ini bagian dari konsep studio fiktif. Kelas, pemesanan, dan kunjungan tidak tersedia.",
     contactUnavailable: "Detail dan kanal kontak tidak tersedia.",
     hero: {
@@ -88,6 +102,7 @@ export const copy = {
       caption: "Studi interior ilustratif",
     },
     classes: {
+      eyebrow: "Konsep kelas",
       heading: "Pilihan Kelas",
       description: "Sejumlah kecil konsep kelas ilustratif. Masing-masing adalah gagasan untuk studio ini, bukan penawaran yang berjalan.",
       imageSlot: "Slot gambar",
@@ -113,6 +128,21 @@ export const copy = {
       whatsappLabel: "Chat via WhatsApp",
       classesLink: "Jelajahi Kelas",
     },
+    about: {
+      eyebrow: "Tentang konsep",
+      lead: "Ruang Teduh adalah konsep studio yoga dan wellness fiktif yang dibentuk oleh cahaya lembut, material hangat, dan ritme yang lebih tenang.",
+      body: "Ini adalah eksplorasi tentang bagaimana sebuah ruang studio yang ramah dapat terasa, bukan bisnis yang beroperasi. Konsep kelas di situs ini adalah gagasan ilustratif untuk ruang tersebut.",
+    },
+    howToJoin: {
+      eyebrow: "Bergabung dalam konsep",
+      lead: "Ruang Teduh adalah konsep studio fiktif. Tidak ada kelas yang berjalan, keanggotaan, atau pendaftaran yang perlu diselesaikan.",
+      body: "Jelajahi konsep kelas untuk melihat bagaimana Hatha, Vinyasa, dan Yin masing-masing mendekati gerak dan napas. Pemesanan, kunjungan, dan kanal kontak tidak tersedia dalam konsep ini.",
+      cta: "Jelajahi Kelas",
+    },
+    contact: {
+      eyebrow: "Detail kontak",
+      body: "Ruang Teduh adalah konsep studio ilustratif, bukan bisnis yang beroperasi. Tidak ada nomor telepon, alamat email, atau kanal pesan yang tersedia.",
+    },
   },
 };
 
@@ -126,8 +156,15 @@ export function pageMetadata(locale: Locale, slug: PageSlug = "") {
     return { title: text.hero.title, description: text.hero.description };
   }
 
+  const description = {
+    classes: text.classes.description,
+    about: text.about.lead,
+    "how-to-join": text.howToJoin.lead,
+    contact: text.contactUnavailable,
+  }[slug];
+
   return {
     title: `${pageTitle(locale, slug)} — Ruang Teduh`,
-    description: slug === "contact" ? text.contactUnavailable : text.placeholder,
+    description,
   };
 }

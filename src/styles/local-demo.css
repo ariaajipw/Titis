@@ -1,0 +1,95 @@
+@font-face {
+  font-family: "Ruang Teduh Gloock";
+  src: url("/assets/ruang-teduh/fonts/gloock-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ruang Teduh Figtree";
+  src: url("/assets/ruang-teduh/fonts/figtree-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-demo-shell] {
+  color-scheme: light;
+  --demo-page: #f4f0e6;
+  --demo-surface: #e4e8da;
+  --demo-text: #1d3328;
+  --demo-muted: #435446;
+  --demo-action: #1d3328;
+  --demo-action-hover: #14251c;
+  --demo-action-text: #f4f0e6;
+  --demo-border: #6f8069;
+  --demo-divider: rgb(111 128 105 / 42%);
+  --demo-focus: #8f4229;
+  background: var(--demo-page);
+  color: var(--demo-text);
+  font: 400 1rem/1.6 "Ruang Teduh Figtree", "Segoe UI", sans-serif;
+}
+
+[data-demo-shell] :is(h1, h2) {
+  font-family: "Ruang Teduh Gloock", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+[data-demo-shell] :focus-visible {
+  outline: 3px solid var(--demo-focus);
+  outline-offset: 3px;
+}
+
+[data-demo-shell] a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+}
+
+[data-demo-shell] code {
+  font-family: inherit;
+  font-size: 0.9375em;
+  font-weight: 600;
+}
+
+[data-demo-shell] .demo-form {
+  border-block-start: 1px solid var(--demo-divider);
+}
+
+[data-demo-shell] .demo-input {
+  border: 1px solid var(--demo-border);
+  border-radius: 0.375rem;
+  background: var(--demo-page);
+  color: var(--demo-text);
+  font: inherit;
+}
+
+[data-demo-shell] .demo-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+[data-demo-shell] .demo-button {
+  border: 1px solid var(--demo-action);
+  border-radius: 999px;
+  background: var(--demo-action);
+  color: var(--demo-action-text);
+  cursor: pointer;
+}
+
+[data-demo-shell] .demo-button:hover:not(:disabled) {
+  border-color: var(--demo-action-hover);
+  background: var(--demo-action-hover);
+}
+
+[data-demo-shell] .demo-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+[data-demo-shell] .demo-notice {
+  border: 1px solid var(--demo-border);
+  background: var(--demo-surface);
+  color: var(--demo-text);
+}

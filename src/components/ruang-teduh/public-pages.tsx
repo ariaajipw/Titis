@@ -80,6 +80,7 @@ export function PublicHome({ locale }: { locale: Locale }) {
   const { hero, classes, firstExperience, homeFaq, homeContact, placeholder } = copy[locale];
   const howToJoin = publicPath(locale, "how-to-join");
   const howToJoinLabel = pageTitle(locale, "how-to-join");
+  const classesPath = publicPath(locale, "classes");
 
   return (
     <PublicShell locale={locale}>
@@ -89,7 +90,7 @@ export function PublicHome({ locale }: { locale: Locale }) {
           <h1 id="hero-title">{hero.heading}</h1>
           <p className="rt-lead">{hero.lead}</p>
           <div className="rt-hero-actions">
-            <a className="rt-action" href="#classes-preview">{hero.cta}</a>
+            <a className="rt-action" href={classesPath}>{hero.cta}</a>
             <a className="rt-action rt-action-outline" href={howToJoin}>{howToJoinLabel}</a>
           </div>
           <p className="rt-note">{hero.note}</p>
@@ -165,16 +166,91 @@ export function PublicHome({ locale }: { locale: Locale }) {
   );
 }
 
-export function PublicPlaceholder({ locale, slug }: { locale: Locale; slug: Exclude<PageSlug, ""> }) {
+export function PublicClasses({ locale }: { locale: Locale }) {
   const text = copy[locale];
   return (
-    <PublicShell locale={locale} slug={slug}>
-      <section className="rt-container rt-placeholder" aria-labelledby="placeholder-title">
-        <p className="rt-eyebrow">{text.provisional}</p>
-        <h1 id="placeholder-title">{pageTitle(locale, slug)}</h1>
-        <p className="rt-lead">{text.placeholder}</p>
-        {slug === "contact" && <p className="rt-lead">{text.contactUnavailable}</p>}
+    <PublicShell locale={locale} slug="classes">
+      <section className="rt-page-intro" aria-labelledby="classes-title">
+        <div className="rt-container">
+          <p className="rt-eyebrow">{text.classes.eyebrow}</p>
+          <h1 id="classes-title">{text.classes.heading}</h1>
+          <p className="rt-lead">{text.classes.description}</p>
+        </div>
+      </section>
+      <section className="rt-page-content">
+        <div className="rt-container">
+          <ol className="rt-class-detail-list">
+            {text.classes.items.map((item, index) => (
+              <li key={item.title}>
+                <span className="rt-class-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <h2>{item.title}</h2>
+                <p>{item.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
     </PublicShell>
+  );
+}
+
+function PublicInfoPage({ locale, slug, eyebrow, lead, body, cta }: {
+  locale: Locale;
+  slug: Exclude<PageSlug, "" | "classes">;
+  eyebrow: string;
+  lead: string;
+  body: string;
+  cta?: { label: string; slug: PageSlug };
+}) {
+  return (
+    <PublicShell locale={locale} slug={slug}>
+      <section className="rt-page-intro" aria-labelledby="page-title">
+        <div className="rt-container">
+          <p className="rt-eyebrow">{eyebrow}</p>
+          <h1 id="page-title">{pageTitle(locale, slug)}</h1>
+        </div>
+      </section>
+      <section className="rt-page-content">
+        <div className="rt-container rt-info-layout">
+          <p className="rt-lead">{lead}</p>
+          <div className="rt-info-body">
+            <p>{body}</p>
+            {cta && <a className="rt-action" href={publicPath(locale, cta.slug)}>{cta.label}</a>}
+          </div>
+        </div>
+      </section>
+    </PublicShell>
+  );
+}
+
+export function PublicAbout({ locale }: { locale: Locale }) {
+  const about = copy[locale].about;
+  return <PublicInfoPage locale={locale} slug="about" eyebrow={about.eyebrow} lead={about.lead} body={about.body} />;
+}
+
+export function PublicHowToJoin({ locale }: { locale: Locale }) {
+  const howToJoin = copy[locale].howToJoin;
+  return (
+    <PublicInfoPage
+      locale={locale}
+      slug="how-to-join"
+      eyebrow={howToJoin.eyebrow}
+      lead={howToJoin.lead}
+      body={howToJoin.body}
+      cta={{ label: howToJoin.cta, slug: "classes" }}
+    />
+  );
+}
+
+export function PublicContact({ locale }: { locale: Locale }) {
+  const text = copy[locale];
+  return (
+    <PublicInfoPage
+      locale={locale}
+      slug="contact"
+      eyebrow={text.contact.eyebrow}
+      lead={text.contactUnavailable}
+      body={text.contact.body}
+    />
   );
 }

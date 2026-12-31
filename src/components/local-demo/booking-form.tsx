@@ -69,12 +69,12 @@ export function BookingForm({ attemptHeader, bookingPath, confirmation, idempote
 
   return (
     <form method="post" action={`${bookingPath}/request`} onSubmit={submit}
-      aria-busy={sending} className="grid gap-4 border-t pt-5">
+      aria-busy={sending} className="demo-form grid gap-4 pt-5">
       <input type="hidden" name="idempotencyKey" value={idempotencyKey} />
       <fieldset disabled={fieldsLocked} className="grid gap-4">
         <label className="grid gap-1">
           Sesi contoh
-          <select name="sessionId" required defaultValue="" className="w-full rounded border px-3 py-2">
+          <select name="sessionId" required defaultValue="" className="demo-input w-full rounded px-3 py-2">
             <option value="" disabled>Pilih sesi contoh</option>
             {sessions.map((session) => (
               <option key={session.id} value={session.id}>{session.label}</option>
@@ -83,12 +83,12 @@ export function BookingForm({ attemptHeader, bookingPath, confirmation, idempote
         </label>
         <label className="grid gap-1">
           Nama fiktif
-          <input name="name" required maxLength={100} autoComplete="off" className="rounded border px-3 py-2" />
+          <input name="name" required maxLength={100} autoComplete="off" className="demo-input rounded px-3 py-2" />
         </label>
         <div className="grid gap-1">
           <label htmlFor="demo-email">Email sintetis</label>
           <input id="demo-email" name="email" type="email" required maxLength={254} autoComplete="off"
-            aria-describedby="demo-email-hint" className="rounded border px-3 py-2" />
+            aria-describedby="demo-email-hint" className="demo-input rounded px-3 py-2" />
           <p id="demo-email-hint">Gunakan domain <code>example.test</code>.</p>
         </div>
       </fieldset>
@@ -96,7 +96,7 @@ export function BookingForm({ attemptHeader, bookingPath, confirmation, idempote
       {status === "conflict" ? (
         <a className="underline" href={`${bookingPath}?new=1`}>Mulai booking baru</a>
       ) : (
-        <button type="submit" disabled={sending} className="w-fit rounded bg-slate-800 px-4 py-2 font-semibold text-white">
+        <button type="submit" disabled={sending} className="demo-button w-fit px-4 py-2 font-semibold">
           {status === "unknown" ? "Coba lagi" : "Kirim permintaan simulasi"}
         </button>
       )}
