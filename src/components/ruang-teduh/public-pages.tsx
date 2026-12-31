@@ -18,7 +18,7 @@ export function PublicDocument({ locale, children }: { locale: Locale; children:
 function PublicNav({ locale, slug, label }: { locale: Locale; slug: PageSlug; label: string }) {
   return (
     <nav aria-label={label}>
-      <ul>
+      <ul role="list">
         {pages.map(page => (
           <li key={page.slug}>
             <a href={publicPath(locale, page.slug)} aria-current={page.slug === slug ? "page" : undefined}>
@@ -50,7 +50,7 @@ function PublicShell({ locale, slug = "", children }: { locale: Locale; slug?: P
     <>
       <a className="rt-skip rt-action" href="#main">{text.skip}</a>
       <header className="rt-header">
-        <div className="rt-container rt-header-inner">
+        <div className="rt-header-inner">
           <a className="rt-brand" href={home} aria-label={`Ruang Teduh — ${pageTitle(locale, "")}`}>Ruang Teduh</a>
           <div className="rt-desktop-nav">
             <PublicNav locale={locale} slug={slug} label={text.navigation} />
@@ -64,12 +64,12 @@ function PublicShell({ locale, slug = "", children }: { locale: Locale; slug?: P
       <main className="rt-main" id="main" tabIndex={-1}>{children}</main>
       <footer className="rt-footer">
         <div className="rt-container rt-footer-inner">
-          <div>
-            <a className="rt-brand" href={home}>Ruang Teduh</a>
-            <p>{text.footer}</p>
+          <a className="rt-brand" href={home}>Ruang Teduh</a>
+          <p>{text.footer}</p>
+          <div className="rt-footer-links">
+            <PublicNav locale={locale} slug={slug} label={text.footerNavigation} />
+            <PublicControls locale={locale} slug={slug} />
           </div>
-          <PublicNav locale={locale} slug={slug} label={text.footerNavigation} />
-          <PublicControls locale={locale} slug={slug} />
         </div>
       </footer>
     </>
@@ -77,7 +77,9 @@ function PublicShell({ locale, slug = "", children }: { locale: Locale; slug?: P
 }
 
 export function PublicHome({ locale }: { locale: Locale }) {
-  const { hero, classes } = copy[locale];
+  const { hero, classes, firstExperience, homeFaq, homeContact, placeholder } = copy[locale];
+  const howToJoin = publicPath(locale, "how-to-join");
+  const howToJoinLabel = pageTitle(locale, "how-to-join");
 
   return (
     <PublicShell locale={locale}>
@@ -86,7 +88,10 @@ export function PublicHome({ locale }: { locale: Locale }) {
           <p className="rt-eyebrow">{hero.eyebrow}</p>
           <h1 id="hero-title">{hero.heading}</h1>
           <p className="rt-lead">{hero.lead}</p>
-          <a className="rt-action" href="#classes-preview">{hero.cta}</a>
+          <div className="rt-hero-actions">
+            <a className="rt-action" href="#classes-preview">{hero.cta}</a>
+            <a className="rt-action rt-action-outline" href={howToJoin}>{howToJoinLabel}</a>
+          </div>
           <p className="rt-note">{hero.note}</p>
         </div>
         <figure className="rt-hero-image">
@@ -103,19 +108,57 @@ export function PublicHome({ locale }: { locale: Locale }) {
           <figcaption>{hero.caption}</figcaption>
         </figure>
       </section>
-      <section className="rt-preview" aria-labelledby="classes-preview">
+      <section className="rt-home-section rt-preview" aria-labelledby="classes-preview">
         <div className="rt-container">
-          <p className="rt-eyebrow">{pageTitle(locale, "classes")}</p>
           <h2 id="classes-preview" tabIndex={-1}>{classes.heading}</h2>
           <p className="rt-lead">{classes.description}</p>
           <ul className="rt-class-list">
             {classes.items.map(item => (
               <li key={item.title}>
+                <div className="rt-class-image" aria-hidden="true">{classes.imageSlot}</div>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+      <section className="rt-home-section rt-first-experience" aria-labelledby="first-experience-title">
+        <div className="rt-container rt-home-split">
+          <h2 id="first-experience-title">{firstExperience.heading}</h2>
+          <div>
+            <p className="rt-lead">{firstExperience.description}</p>
+            <a className="rt-action" href={howToJoin}>{howToJoinLabel}</a>
+          </div>
+        </div>
+      </section>
+      <section className="rt-home-section" aria-labelledby="faq-title">
+        <div className="rt-container rt-home-split">
+          <h2 id="faq-title">FAQ</h2>
+          <div className="rt-home-faq">
+            <details>
+              <summary>{homeFaq.classDifferences.question}</summary>
+              <p>{homeFaq.classDifferences.answer}</p>
+            </details>
+            <details>
+              <summary>{homeFaq.availability}</summary>
+              <p>{placeholder}</p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section className="rt-home-section rt-home-contact" aria-labelledby="contact-title">
+        <div className="rt-container rt-home-split">
+          <h2 id="contact-title">{pageTitle(locale, "contact")}</h2>
+          <div>
+            <p className="rt-lead" id="home-contact-whatsapp-description">{homeContact.description}</p>
+            <div className="rt-home-contact-actions">
+              <button className="rt-action" type="button" disabled aria-describedby="home-contact-whatsapp-description">
+                {homeContact.whatsappLabel}
+              </button>
+              <a href={publicPath(locale, "classes")}>{homeContact.classesLink}</a>
+            </div>
+          </div>
         </div>
       </section>
     </PublicShell>

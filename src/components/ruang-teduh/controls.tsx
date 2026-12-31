@@ -60,13 +60,21 @@ export function ThemeToggle({ label }: { label: string }) {
 
 export function MobileMenu({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <details className="rt-mobile-menu" onKeyDown={event => {
-      if (event.key === "Escape" && event.currentTarget.open) {
-        event.preventDefault();
-        event.currentTarget.open = false;
-        event.currentTarget.querySelector("summary")?.focus();
-      }
-    }}>
+    <details
+      className="rt-mobile-menu"
+      onBlur={event => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          event.currentTarget.open = false;
+        }
+      }}
+      onKeyDown={event => {
+        if (event.key === "Escape" && event.currentTarget.open) {
+          event.preventDefault();
+          event.currentTarget.open = false;
+          event.currentTarget.querySelector("summary")?.focus();
+        }
+      }}
+    >
       <summary>{label}</summary>
       {children}
     </details>
