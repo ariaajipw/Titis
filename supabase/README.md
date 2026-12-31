@@ -20,15 +20,22 @@ This setup is local-only. It is not a production environment and must not be con
 - Node.js
 - pnpm
 - Docker Engine running and accessible
+- OpenSSL to generate the Booking receipt secret
 - Supabase CLI 3.8.0 installed as a project development dependency
 
-Run the CLI through the project:
+From the repository root, run the project-local CLI with `pnpm exec supabase`. It is a `devDependency`, so a global `supabase` command is not required.
 
 ```bash
 pnpm exec supabase --help
 ```
 
 ## Start Local Supabase
+
+If the Supabase CLI points to an inactive Docker Desktop socket, switch to the Docker Engine `default` context before starting the stack:
+
+```bash
+docker context use default
+```
 
 Use the `local-network` Docker bridge so the CLI publishes ports on `127.0.0.1` rather than on every host interface. If an existing TITIS stack is running on another network, stop it with `pnpm exec supabase stop` before starting it on this bridge. Do not pass `--no-backup`. Use the same local Docker context for the network and the Supabase CLI.
 
@@ -65,17 +72,22 @@ pg_isready -h 127.0.0.1 -p 54322
 
 If any published port uses `0.0.0.0`, `[::]`, or a non-loopback address, stop the TITIS stack with `pnpm exec supabase stop` and report the unexpected binding.
 
-## Database Reset
+## Apply Pending Local Migrations
 
-To rebuild the local database from migrations and seed:
+Once the local stack is running, compare the migration files with the applied migration history:
 
 ```bash
-pnpm exec supabase db reset
+pnpm exec supabase migration list
 ```
 
-**Warning:** This resets the local Supabase database. Only use it when all affected data is synthetic and disposable.
+If migrations are pending, apply them and check the list again:
 
-Never use `--remote`, `--yes`, `--linked`, or `--db-url` for this task.
+```bash
+pnpm exec supabase migration up
+pnpm exec supabase migration list
+```
+
+Do not use `db reset` for cold start or to apply pending migrations. Both migration commands target the local stack by default. Never use `--remote`, `--yes`, `--linked`, or `--db-url` for this task.
 
 ## Schema Changes
 
@@ -85,34 +97,35 @@ Do not modify the database schema manually as a substitute for migrations.
 
 ## Booking demo
 
-After starting the PostgreSQL-only Supabase stack and applying migrations, provision the two local logins. In a trusted local terminal, open `psql` as the migration administrator:
+After starting the local Supabase stack and applying migrations, provision the two local logins. In a trusted local terminal, open `psql` as the migration administrator:
 
 ```bash
 docker exec -it supabase_db_tis psql -X -U postgres -d postgres
 ```
 
-In `psql`, set distinct local passwords at the hidden prompts, then enable login:
+In `psql`, run each `\password` command separately:
 
-```text
-\password titis_demo_booking
-\password titis_demo_owner
-alter role titis_demo_booking login;
-alter role titis_demo_owner login;
-\q
+1. Run `\password titis_demo_booking`. Enter and confirm the password at the hidden prompts, then wait for the regular `psql` prompt to return.
+2. Run `\password titis_demo_owner`. Enter and confirm a different password, then wait for the regular `psql` prompt to return.
+
+After both password prompts are complete, run each statement separately, then exit with `\q`:
+
+```sql
+ALTER ROLE titis_demo_booking LOGIN;
+ALTER ROLE titis_demo_owner LOGIN;
 ```
 
-In Bash, load those passwords without putting them in shell history, then start the demo:
+In Bash with shell tracing disabled, load the passwords using the hidden prompts. Generate the receipt secret directly into the environment variable without printing it, then start the demo:
 
 ```bash
 read -rsp 'Local booking DB password: ' TITIS_DEMO_BOOKING_DB_PASSWORD; printf '\n'
 read -rsp 'Local read-only DB password: ' TITIS_DEMO_OWNER_DB_PASSWORD; printf '\n'
-# Use a stable 64-character hex secret from 32 random bytes for this local demo.
-read -rsp 'Local booking receipt secret: ' TITIS_DEMO_BOOKING_RECEIPT_SECRET; printf '\n'
+TITIS_DEMO_BOOKING_RECEIPT_SECRET="$(openssl rand -hex 32)"
 export TITIS_DEMO_BOOKING_DB_PASSWORD TITIS_DEMO_OWNER_DB_PASSWORD TITIS_DEMO_BOOKING_RECEIPT_SECRET
 TITIS_LOCAL_BOOKING_DEMO=1 pnpm dev --hostname 127.0.0.1
 ```
 
-Open <http://127.0.0.1:3000/local-demo/booking> and use a fictional name with an `@example.test` address. The read-only list is at <http://127.0.0.1:3000/local-demo/owner/requests>. It is visible to anyone who can reach the local demo. Stop the demo after use and unset the runtime credentials. Repeat login provisioning after `supabase db reset` on a disposable stack; migrations never set passwords.
+Open <http://127.0.0.1:3000/local-demo/booking> and use a fictional name with an `@example.test` address. The read-only list is at <http://127.0.0.1:3000/local-demo/owner/requests>. It is visible to anyone who can reach the local demo. Stop the demo after use and unset the runtime credentials. Provision the two logins for a fresh stack; migrations never set passwords.
 
 - If the result is unknown, use **Coba lagi** on the still-open form. It reuses the UUID and submitted values; the same key with different values returns a conflict. Closing or fully reloading the form can lose the pending attempt. This demo does not recover that attempt across a full reload or tab closure. Retensi key dan isian setelah redirect tanpa receipt yang cocok memerlukan JavaScript dan form yang tetap terbuka.
 - A successful submit redirects to a GET. The confirmation can be refreshed for 60 seconds and requires both the signed receipt cookie and its separate browser cookie. Neither contains booking data. Copying the receipt cookie alone does not transfer confirmation; copying both can transfer the generic confirmation until expiry. Keep the secret server-side. Changing it invalidates outstanding receipts; a restart with the same secret does not.
